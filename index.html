@@ -132,7 +132,7 @@ b,strong,th{font-weight:500}select,input{font-family:inherit}.page{padding-top:1
 .card>h2{margin:0 14px}.card>p.note{margin:2px 14px 0}.card>p{margin:8px 14px 0}.card>.go3{margin:12px 14px 0}
 @media(max-width:374px){#cmp .rh,#cmp .rk{grid-template-columns:44px minmax(0,1fr) 104px 74px}#t2 .seat{grid-template-columns:30px 88px minmax(0,1fr) 72px}}
 @media(max-height:660px){#t2 .lcd{grid-auto-rows:minmax(40px,1fr)}#t2 .seat b{font-size:27px}}
-.ct b.sm{font-size:19px!important}.ck[hidden]{display:none}.ct button[aria-pressed=true]{border-top-color:var(--c)!important}#eb .cn{text-align:left;font-weight:400}
+.ct b.sm{font-size:19px!important}.ck[hidden]{display:none}#toast{pointer-events:none}#toast button{pointer-events:auto}#t4,#t5{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}.ct button[aria-pressed=true]{border-top-color:var(--c)!important}#eb .cn{text-align:left;font-weight:400}
 #bk{margin-top:32px}#bk .two{margin-top:0}#bk details{margin-top:12px}#bk summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--act)}#bo{width:100%;margin-top:8px}#bf{display:flex;gap:8px;margin-top:8px}#bf input{flex:1}#bl{width:100%;justify-content:center;min-height:50px;margin-bottom:8px}#bn.warn{color:var(--act)}#rb{border:1px solid var(--act);border-radius:4px;padding:14px;margin-bottom:14px}#rb h2{margin-top:0}#ry{background:var(--gold);color:#fff}#bk button:disabled{opacity:.5}
 /* ==== 配布用: プラチナ。銀の帯と淡い影。名前は人ごとの色の面 */
 :root{color-scheme:light;--bg:#faf6ec;--ink:#241b0a;--soft:#7a6a48;--key:#fff;--line:#e2d6b8;--lcd:#fff;--lcd2:#eef1f4;--px:#241b0a;--red:#c0202e;--act:#7d5c18;--gold:linear-gradient(105deg,#b8923f,#ead59c 32%,#fdf6dc 48%,#dcbd72 66%,#a9812f);--metal:linear-gradient(100deg,#b08a3c,#e6cf94 30%,#fbf3d6 46%,#dcc07c 62%,#a47c2e);--row:linear-gradient(180deg,#fff,#f8f1e0);--sh:0 1px 0 #cdb67c80,0 5px 12px #5c44181f}
@@ -290,7 +290,7 @@ const order=M=>M.map((x,i)=>i).filter(i=>M[i].n).sort((a,b)=>M[b].t-M[a].t||a-b)
 const place=(M,i)=>1+M.filter(x=>x.n&&x.t>M[i].t).length;
 let timer;
 const toast=(m,b,f)=>{clearTimeout(timer);const t=$('toast');t.children[0].textContent=m;t.children[1].textContent=b||'閉じる';
- t.children[1].onclick=()=>{t.hidden=true;f&&f()};t.hidden=false;timer=setTimeout(()=>t.hidden=true,6000)};
+ t.children[1].onclick=()=>{t.hidden=true;f&&f()};t.hidden=false;timer=setTimeout(()=>t.hidden=true,f?6000:2500)};
 const day=a=>{const d=new Date(a);return isNaN(d)?'':d.getMonth()+1+'/'+d.getDate()};
 const report=()=>{const M=stats(S.games),n=S.games.length,O=order(M),top=M[O[0]].t,g=S.games[n-1],{q,r,j}=calc(g);
  return `麻雀 ${mine()?.name?mine().name+' ':''}途中経過（${n}半荘終了・${day(g.at)}）\n`+O.map(i=>`${place(M,i)}位 ${nm(i)} ${pt(M[i].t)}`+(M[i].t<top?`（首位と${((top-M[i].t)/10).toFixed(1)}差）`:'')).join('\n')+
@@ -757,7 +757,8 @@ const settle=()=>{const M=stats(S.games),any=S.games.length>0,on=order(M),ids=an
  const pts=ids.map(i=>M[i]?.t||0),score=fair(pts.map(t=>t*PAY.rate),10),cnt=ids.map(i=>PAY.chip?PAY.chips[i]||0:0),chip=cnt.map(c=>c*PAY.chip),sub=score.map((x,k)=>x+chip[k]);
  const wt=ids.map(i=>PAY.split==='games'?M[i]?.n||0:any?(M[i]?.n?1:0):1),fee=PAY.split==='manual'?ids.map(i=>PAY.manual[i]||0):sum(wt)?fair(wt.map(w=>w*PAY.fee),sum(wt)):ids.map(()=>0),all=sum(fee),ext=ids.map(i=>PAY.ext[i]||0),net=sub.map((x,k)=>x-fee[k]-ext[k]);
  return{ids,pts,score,cnt,chip,sub,fee,all,ext,any:ext.some(Boolean),net,odd:sum(cnt)}};
-const payText=()=>{const R=settle(),n=S.games.length;return `麻雀 ${mine()?.name?mine().name+' ':''}精算（${n}半荘）\n`+R.ids.map((m,k)=>`${nm(m)} ${yen(R.net[k])}P（成績${yen(R.score[k])}${PAY.chip?` チップ${yen(R.chip[k])}`:''}${R.all?` 場代${yen(-R.fee[k])}`:''}${R.any?` 飲食など${yen(-R.ext[k])}`:''}）`).join('\n')};
+const payText=()=>{const R=settle(),n=S.games.length,y=v=>yen(v).replace(/,/g,'');return `麻雀 精算（${n}半荘${mine()?.name?'・'+mine().name:''}）\n`+R.ids.map((m,k)=>`${nm(m)} ${y(R.net[k])}P`).join('\n')+
+ '\n\n内訳\n'+R.ids.map((m,k)=>`${nm(m)}：`+[`成績${y(R.score[k])}`,PAY.chip?`チップ${y(R.chip[k])}`:'',R.all?`場代${y(-R.fee[k])}`:'',R.any?`飲食など${y(-R.ext[k])}`:''].filter(Boolean).join(' ')).join('\n')};
 const rowsFor=(box,kind)=>{const key=JSON.stringify([sid,N]);if(box.dataset.key===key)return;box.dataset.key=key;
  box.innerHTML=N.map((n,i)=>`<div><span>${esc(n)}</span>${''}<input class="btn" id="${kind}i${i}" data-i="${i}" type="text" inputmode="numeric" autocomplete="off" aria-label="${esc(n)}の${kind==='c'?'チップの枚数':'場代'}"><span>${kind==='c'?'枚':'P'}</span></div>`).join('')};
 const put1=(e,v)=>{if(document.activeElement!==e)e.value=v};
