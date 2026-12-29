@@ -162,7 +162,7 @@ body::after{background:linear-gradient(165deg,#fff,#f1e7d0 55%,#fbf7ec)}
 <div class="fl"><label for="zt">セットの名前<input class="btn" id="zt" maxlength="20" placeholder="例：年末" autocomplete="off"></label><label for="zw">参加した人<select class="btn" id="zw"></select></label></div>
 <div class="seg s3" role="group" aria-label="種類"><button data-z="0">すべて</button><button data-z="4">四麻</button><button data-z="3">三麻</button></div></div>
 <p class="note" id="zi" hidden><span></span><button class="btn" id="zc">絞り込みをやめる</button></p>
-<p class="note" id="hs">読み込み中です…</p><div id="cards"></div><section id="bk"><h2>控え</h2><p>記録はこの端末のブラウザだけに残ります。控えを自分のLINEに送っておくと、記録が消えても機種変更しても、リンクを押して戻せます。</p><p class="note" id="bn" hidden></p><a class="btn go" id="bl" target="_blank" rel="noopener" hidden>控えをLINEに送る</a><p class="note" id="bx" hidden>記録が多いため、リンクにできません。「ファイルに保存」で控えを残してください。</p><div class="two"><button class="btn" id="bc">リンクをコピー</button><button class="btn" id="bs" hidden>ファイルに保存</button></div><p class="note">リンクを受け取った人は、中の名前と点数を見られます。自分だけのトークに送ってください。</p><details><summary>控えから戻す</summary><p class="note">LINEのリンクを押すか、ここに貼り付けます。ホーム画面のアイコンから使っている人は、貼り付けてください。</p><form id="bf"><input class="btn" id="bi" placeholder="控えのリンクを貼り付け" aria-label="控えのリンク" autocomplete="off"><button class="btn">確認する</button></form><button class="btn" id="bo">控えのファイルを選ぶ</button><input type="file" id="bfile" accept=".json,application/json" hidden></details></section></div>
+<p class="note" id="hs">読み込み中です…</p><div id="cards"></div><section id="bk"><h2>控え</h2><p>記録はこの端末のブラウザだけに残ります。控えを自分のLINEに送っておくと、記録が消えても機種変更しても、リンクを押して戻せます。</p><p class="note" id="bn" hidden></p><a class="btn go" id="bl" target="_blank" rel="noopener" hidden>控えをLINEに送る</a><p class="note" id="bx" hidden>記録が多いため、リンクにできません。「ファイルに保存」で控えを残してください。</p><div class="two"><button class="btn" id="bc">リンクをコピー</button><button class="btn" id="bs" hidden>ファイルに保存</button></div><p class="note">リンクを受け取った人は、中の名前と点数を見られます。自分だけのトークに送ってください。</p><details><summary>控えから戻す・ほかの記録を取り込む</summary><p class="note">LINEのリンクを押すか、ここに貼り付けます。ホーム画面のアイコンから使っている人は、貼り付けてください。</p><form id="bf"><input class="btn" id="bi" placeholder="控えのリンクを貼り付け" aria-label="控えのリンク" autocomplete="off"><button class="btn">確認する</button></form><button class="btn" id="bo">控えや取り込み用のファイルを選ぶ</button><input type="file" id="bfile" hidden></details></section></div>
 <div id="ag" hidden><button class="btn" id="ab">記録の一覧に戻る</button>
 <div id="as"><p>集計する日を選んでください。</p><div class="fl"><label for="ya">開始日<input class="btn" type="date" id="ya"></label><label for="yb">終了日<input class="btn" type="date" id="yb"></label></div><div class="tri"><button class="btn" id="ym">今月</button><button class="btn" id="yy">今年</button><button class="btn" id="yn">全部外す</button></div><div id="yl2"></div></div>
 <div class="seg s3" role="group" aria-label="種類"><button data-ap="0">すべて</button><button data-ap="4">四麻</button><button data-ap="3">三麻</button></div>
@@ -175,7 +175,7 @@ body::after{background:linear-gradient(165deg,#fff,#f1e7d0 55%,#fbf7ec)}
 <div class="fl" id="fd" hidden><label for="fa">開始日<input class="btn" type="date" id="fa"></label><label for="fb">終了日<input class="btn" type="date" id="fb"></label></div>
 <p id="sm">読み込み中です…</p><div id="sb" hidden><div id="big"></div><div id="cs"></div><dl id="ts"></dl>
 <h2>通算の推移</h2><div><svg id="ln" height="210" tabindex="0" role="img" aria-label="通算の推移。左右の矢印キーで半荘を選べます"></svg></div><p class="note" id="lt" aria-live="polite"></p>
-<p class="note">セットをまたいで、登録した人ごとにまとめています。連対率は2着以内の割合です。点線はセットの区切りです。成績は各セットのルールで計算します。</p></div></div>
+<p class="note">セットをまたいで、登録した人ごとにまとめています。連対率は2着以内の割合です。点線はセットの区切りです（20を超えると消えます）。最高得点と最低得点は、持ち点を記録した半荘だけで出しています。成績は各セットのルールで計算します。</p></div></div>
 <div class="page" id="guide" role="tabpanel" aria-labelledby="h2" hidden><h1>使い方</h1><button class="btn" id="gb" hidden>さっきの画面に戻る</button><p>麻雀の点数を入れるだけで、成績、順位、LINE用の画像まで自動で作れます。</p>
 <div class="toc" aria-label="目次"><button class="btn" data-g2="0">全体のしくみ</button><button class="btn" data-g2="1">はじめる</button><button class="btn" data-g2="2">点数を入れる</button><button class="btn" data-g2="4">席替えと抜け番</button><button class="btn" data-g2="5">成績の計算</button><button class="btn" data-g2="6">同点と飛び</button><button class="btn" data-g2="7">まちがえたとき</button><button class="btn" data-g2="8">LINEで報告する</button><button class="btn" data-g2="11">精算する</button><button class="btn" data-g2="9">集計を見る</button><button class="btn" data-g2="10">気をつけること</button></div>
 <section id="q0"><h2>全体のしくみ</h2><svg class="fig" viewBox="0 0 360 232" role="img" aria-label="セットの中に名前、ルール、半荘の記録が入り、全部のセットを合わせたものが集計になる図"><rect x="6" y="8" width="166" height="142" rx="12" fill="var(--key)" stroke="var(--act)" stroke-width="2"/><text x="89" y="31" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="800">お盆のセット</text><rect x="18" y="42" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="89.0" y="61.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">名前</text><rect x="18" y="76" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="89.0" y="95.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">ルール</text><rect x="18" y="110" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="89.0" y="129.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">半荘の記録</text><rect x="188" y="8" width="166" height="142" rx="12" fill="var(--key)" stroke="var(--act)" stroke-width="2"/><text x="271" y="31" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="800">年末のセット</text><rect x="200" y="42" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="271.0" y="61.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">名前</text><rect x="200" y="76" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="271.0" y="95.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">ルール</text><rect x="200" y="110" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="271.0" y="129.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">半荘の記録</text><path d="M89 154L140 182M135.2 174.4L140 182L131.0 182.0" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M271 154L220 182M229.0 182.0L220 182L224.8 174.4" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="90" y="186" width="180" height="38" rx="9" fill="var(--act)" stroke="var(--act)" stroke-width="1.5"/><text x="180" y="211" font-size="15" fill="#241b0a" text-anchor="middle" font-weight="800">集計（人ごとの通算）</text></svg><p>集まりごとに<b>セット</b>を1つ作ります。名前、ルール、記録はセットごとに分かれ、「集計」では全部のセットをまとめて人ごとの成績を見られます。</p></section>
@@ -260,7 +260,9 @@ const r56=x=>{const a=Math.abs(x),m=a%10;return Math.sign(x)*(a-m+(m>5?10:0))};
 // 1半荘の成績。点数は100点単位、成績は0.1単位の整数で持つ
 // g={w:人の番号, s:点数, o:起家からの席順(人の番号), f:{飛んだ人:飛ばした人}} → {q:成績, r:着順, j:うち飛びの増減}
 const tied=s=>new Set(s).size<s.length;
-const calc=g=>{if(g.pre)return g.pre;const s=g.s,[u,v]=RU.uma,U=RU.p===3?[v*10+OKA(),0,-v*10]:[v*10+OKA(),u*10,-u*10,-v*10],q=[],rk=[],j=s.map(()=>0);
+// g.z があるのは、よそのアプリから取り込んだ「成績だけの半荘」。持ち点は分からないので、g.s には成績が入り、g.z は飛んだ人の番号
+const rank=q=>q.map(x=>1+q.filter(y=>y>x).length),bust=(g,i)=>g.z?g.z.includes(g.w[i]):g.s[i]<0;
+const calc=g=>{if(g.pre)return g.pre;if(g.z)return{q:g.s,r:rank(g.s),j:g.s.map(()=>0)};const s=g.s,[u,v]=RU.uma,U=RU.p===3?[v*10+OKA(),0,-v*10]:[v*10+OKA(),u*10,-u*10,-v*10],q=[],rk=[],j=s.map(()=>0);
  const turn=RU.tie==='kami'&&g.o?g.w.map(m=>g.o.indexOf(m)):null;
  const o=idx(s.length).sort((a,b)=>s[b]-s[a]||(turn?turn[a]-turn[b]:a-b));
  for(let i=0;i<s.length;){let e=i+1;while(!turn&&e<s.length&&s[o[e]]===s[o[i]])e++;
@@ -272,7 +274,7 @@ const calc=g=>{if(g.pre)return g.pre;const s=g.s,[u,v]=RU.uma,U=RU.p===3?[v*10+O
   const P=RU.tobi*10,d=Math.floor(P/to.length);j[i]-=P;to.forEach((k,z)=>j[k]+=d+(z<P-d*to.length?1:0))});
  return{q:q.map((x,i)=>x+j[i]),r:rk,j}};
 // 計算に足りない情報
-const lack=g=>[RU.tie==='kami'&&tied(g.s)&&!g.o?'起家':'',RU.tobi&&RU.to==='man'&&g.s.some((x,i)=>x<0&&g.w.indexOf(g.f?.[g.w[i]])<0)?'飛ばした人':''].filter(Boolean);
+const lack=g=>g.z?[]:[RU.tie==='kami'&&tied(g.s)&&!g.o?'起家':'',RU.tobi&&RU.to==='man'&&g.s.some((x,i)=>x<0&&g.w.indexOf(g.f?.[g.w[i]])<0)?'飛ばした人':''].filter(Boolean);
 const pt=v=>(v>0?'+':v<0?'−':'')+(Math.abs(v)/10).toFixed(1);
 const raw=v=>v===0?'0':(v<0?'−':'')+Math.abs(v)*100;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -288,7 +290,7 @@ let PPL=new Map(),RAW=[],gotP=false,pc=null;
 let ALL=[],SETS=[],sid=null,gotG=false,gotS=false;
 const cur=()=>eseat||seat;
 const four=o=>Array.isArray(o)&&(o.length===3||o.length===4)&&new Set(o).size===o.length&&o.every(i=>Number.isInteger(i)&&i>=0&&i<50);
-const put=(id,g)=>col.doc(id).set({k:g.k||sid,w:g.w,p:g.s.map(x=>x*100),at:g.at,...(g.o?{o:g.o}:{}),...(g.f&&Object.keys(g.f).length?{f:g.f}:{})});
+const put=(id,g)=>col.doc(id).set({k:g.k||sid,w:g.w,...(g.z?{q:g.s,b:g.z}:{p:g.s.map(x=>x*100)}),at:g.at,...(g.o?{o:g.o}:{}),...(g.f&&Object.keys(g.f).length?{f:g.f}:{})});
 // 同点の端数の付き方が席順で変わらないよう、人の番号順にそろえる
 const byMan=(w,s)=>{const o=idx(w.length).sort((a,b)=>w[a]-w[b]);return[o.map(i=>w[i]),o.map(i=>s[i])]};
 // 入力中の点数を1半荘の形にする。first と bust は席の番号で持つ
@@ -327,7 +329,7 @@ const draw=()=>{
  $('rep').textContent=L?`途中経過（${L}半荘終了）`:'途中経過';$('send').hidden=!L;
  $('stand').innerHTML=L?'':'<p>記録ができると、ここから通算の画像と動画を送れます。</p>';
  const C=O.slice().sort((a,b)=>a-b);
- $('hist').innerHTML=L?`<table style="min-width:${C.length>5?56+C.length*58:0}px"><thead><tr><th>編集</th>${C.map(i=>`<th style="box-shadow:inset 0 -3px ${hue(i)}">${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${S.games.map((g,k)=>{const{q,j}=calc(g);return `<tr><td><button class="btn" id="g${k}" data-g="${k}" aria-label="${k+1}半荘目を編集">${k+1}</button><small>${day(g.at)}</small></td>${C.map(m=>{const i=g.w.indexOf(m);return i<0?'<td><small>抜け番</small></td>':`<td><b ${cls(q[i])}>${pt(q[i])}</b><small>${raw(g.s[i])}</small>${j[i]?`<small>飛び${pt(j[i])}</small>`:''}</td>`}).join('')}</tr>`}).join('')}</tbody><tfoot><tr><td>通算</td>${C.map(i=>`<td><b ${cls(M[i].t)}>${pt(M[i].t)}</b></td>`).join('')}</tr></tfoot></table>`:`<p>${col?'まだ記録がありません。「点数入力」から1半荘目を記録してください。':state}</p>`;
+ $('hist').innerHTML=L?`<table style="min-width:${C.length>5?56+C.length*58:0}px"><thead><tr><th>編集</th>${C.map(i=>`<th style="box-shadow:inset 0 -3px ${hue(i)}">${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${S.games.map((g,k)=>{const{q,j}=calc(g);return `<tr><td><button class="btn" id="g${k}" data-g="${k}" aria-label="${k+1}半荘目を編集">${k+1}</button><small>${day(g.at)}</small></td>${C.map(m=>{const i=g.w.indexOf(m);return i<0?'<td><small>抜け番</small></td>':`<td><b ${cls(q[i])}>${pt(q[i])}</b><small>${g.z?bust(g,i)?'トビ':'':raw(g.s[i])}</small>${j[i]?`<small>飛び${pt(j[i])}</small>`:''}</td>`}).join('')}</tr>`}).join('')}</tbody><tfoot><tr><td>通算</td>${C.map(i=>`<td><b ${cls(M[i].t)}>${pt(M[i].t)}</b></td>`).join('')}</tr></tfoot></table>`:`<p>${col?'まだ記録がありません。「点数入力」から1半荘目を記録してください。':state}</p>`;
  chart();drawPay();
 };
 // 1人1色。名簿の番号で決め、同じセットで重なるときだけ空いている色へずらす。[線の色, 面の濃い側, 面の明るい側]
@@ -353,22 +355,22 @@ const talk=k=>{
  const hi=Math.max(...s),rr=calc(g).r,wins=g.w.filter((m,i)=>rr[i]===1),w=wins[0],solo=wins.length===1,second=s.slice().sort((a,b)=>b-a)[1];
  const run=(m,f)=>{let n=0;for(let i=k-1;i>=0;i--){const j=gs[i].w.indexOf(m);if(j<0)continue;if(!f(calc(gs[i]).r,j))break;n++}return n};
  const top1=(q,j)=>q[j]===1,last=(q,j)=>q[j]===RU.p;
- const L=O[0],gap=A[L].t-A[O[1]].t,old=P[0],was=P.length>1?B[P[0]].t-B[P[1]].t:0,oi=g.w.indexOf(old),st=solo?run(w,top1):0,W=nm(w),v=raw(hi);
+ const L=O[0],gap=A[L].t-A[O[1]].t,old=P[0],was=P.length>1?B[P[0]].t-B[P[1]].t:0,oi=g.w.indexOf(old),st=solo?run(w,top1):0,W=nm(w),v=g.z?pt(hi):raw(hi)+'点';
  const alt=(...a)=>a[k%a.length];
  const a=!solo?`${wins.map(nm).join('と')}が同点トップ！`
   :st>=3?`${W}、止まらない${st}連勝！`
-  :hi>=RU.start+350?`${W}、${v}点の圧勝！`
-  :hi>=RU.start+200?`${W}、${v}点の大トップ！`
+  :hi>=(g.z?800:RU.start+350)?`${W}、${v}の圧勝！`
+  :hi>=(g.z?650:RU.start+200)?`${W}、${v}の大トップ！`
   :hi===second?`${W}、同点を制してトップ！`
-  :hi-second<=10?`${W}、${(hi-second)*100}点差で競り勝つ！`
+  :!g.z&&hi-second<=10?`${W}、${(hi-second)*100}点差で競り勝つ！`
   :P.length>=RU.p&&P.at(-1)===w?`最下位の${W}が逆襲のトップ！`
   :st===2?`${W}が連勝、波に乗る！`
-  :alt(`${W}が${v}点でトップ！`,`この半荘は${W}が制した！`,`${W}、${v}点で堂々のトップ！`);
- const cold=g.w.find(m=>run(m,last)>=3),box=g.w.find((m,i)=>s[i]<0);
+  :alt(`${W}が${v}でトップ！`,`この半荘は${W}が制した！`,`${W}、${v}で堂々のトップ！`);
+ const cold=g.w.find(m=>run(m,last)>=3),box=g.w.find((m,i)=>bust(g,i));
  const b=k===1?`${solo?W:'上位陣'}が好スタートを切る`
   :gap===0?'通算首位が並んだ！'
   :L!==old?`通算首位が${nm(old)}から${nm(L)}に交代！`
-  :oi>=0&&s[oi]<0?`首位${nm(old)}は箱下、2位と${d(gap)}差に`
+  :oi>=0&&bust(g,oi)?`首位${nm(old)}は箱下、2位と${d(gap)}差に`
   :gap<=200?`首位争いは${d(gap)}差の大接戦`
   :was-gap>=300?`首位${nm(L)}に${d(gap)}差まで接近`
   :cold!==undefined?`${nm(cold)}は${run(cold,last)}連続ラス、次で巻き返しか`
@@ -575,7 +577,7 @@ const del=async()=>{const k=S.games.findIndex(g=>g.id===S.edit);if(k<0)return to
  const g=S.games[k];if(await run(()=>col.doc(g.id).delete())){clear();draw();tab(3);toast(k+1+'半荘目を削除しました','元に戻す',()=>restore([g]))}};
 $('keys').onclick=e=>{const b=e.target.closest('button');b&&press(b.dataset.k)};
 $('lcd').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.sel=+b.dataset.s;draw();$('seat'+S.sel).focus({preventScroll:true})}};
-$('hist').onclick=e=>{const b=e.target.closest('[data-g]');if(b){const g=S.games[+b.dataset.g];S.edit=g.id;eseat=g.o?g.o.slice():g.w.every(m=>seat.includes(m))?seat.slice():g.w.slice();S.first=g.o?0:null;S.bust={};if(g.f)eseat.forEach((m,i)=>{const k=eseat.indexOf(g.f[m]);if(k>=0)S.bust[i]=k});S.draft=eseat.map(m=>String(g.s[g.w.indexOf(m)]));S.sel=0;say('');showSeat();draw();tab(2)}};
+$('hist').onclick=e=>{const b=e.target.closest('[data-g]');if(b){const g=S.games[+b.dataset.g];if(g.z)return toast('取り込んだ半荘は、持ち点の記録がないため直せません','この半荘を削除',async()=>{if(await run(()=>col.doc(g.id).delete())){draw();toast('削除しました','元に戻す',()=>restore([g]))}});S.edit=g.id;eseat=g.o?g.o.slice():g.w.every(m=>seat.includes(m))?seat.slice():g.w.slice();S.first=g.o?0:null;S.bust={};if(g.f)eseat.forEach((m,i)=>{const k=eseat.indexOf(g.f[m]);if(k>=0)S.bust[i]=k});S.draft=eseat.map(m=>String(g.s[g.w.indexOf(m)]));S.sel=0;say('');showSeat();draw();tab(2)}};
 $('save').onclick=async()=>{const n=cand(),g=S.games.find(g=>g.id===S.edit);
  if(await run(()=>put(g?g.id:newId(),{...n,k:sid,at:g?g.at:new Date().toISOString()}))){clear();say('');draw();tab(3);if(!g)$('hist').scrollIntoView({block:'end'});g?toast('修正しました'):toast('記録しました','控えをLINEに送る',()=>$('bl').hidden?go2():$('bl').click())}};
 $('move').onclick=async()=>{const t=Date.now();if(await run(async()=>{for(let i=0;i<old.length;i++)await put('old'+i+'-'+old[i].join('_'),{w:[0,1,2,3],s:old[i],at:new Date(t+i).toISOString()})})){old=[];try{localStorage.removeItem(KEY)}catch(e){}draw();toast('移しました')}};
@@ -702,7 +704,7 @@ const book=()=>{const A0=list().filter(s=>gamesOf(s.id).length&&(!AG.p||s.RU.p==
   R.ids.forEach((i,k)=>{const x=P[at(whoOf(s,i),s.N[i])];x.m+=R.score[k]+R.chip[k];x.net+=R.net[k]});
   // 金額は、点数の分を半荘ごとに、チップの分をその人の最後の半荘に足す。端数はセットの精算と同じになる
   S.games.forEach((g,z)=>{const c=calc(g),q=g.w.map((i,j)=>{sum[i]=(sum[i]||0)+c.q[j];const v=end.get(i)===z?goal.get(i):Math.round(sum[i]*PAY.rate/10),d=v-(put[i]||0);put[i]=v;return d}),w=g.w.map(i=>at(whoOf(s,i),s.N[i]));
-   w.forEach((m,j)=>{P[m].g++;P[m].r+=c.r[j];P[m].t+=c.q[j]});G.push({id:g.id,at:g.at,w,s:g.s,pre:{q:AG.money?q:c.q,r:c.r,j:c.j}})})}));
+   w.forEach((m,j)=>{P[m].g++;P[m].r+=c.r[j];P[m].t+=c.q[j]});G.push({id:g.id,at:g.at,w,s:g.s,...(g.z?{z:g.z.map(m=>w[g.w.indexOf(m)])}:{}),pre:{q:AG.money?q:c.q,r:c.r,j:c.j}})})}));
  G.sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);return{A,P,G,bare:bare+A0.length-A.length,paid,some:A0.length>0}};
 const shut=()=>{AG=null;was=null;S.games=[];pick=pin=null;sig='';$('sheet').hidden=true;$('stand').before($('vw'),$('trend'))};
 const openAgg=kind=>{AG={kind,name:kind==='all'?'全件集計':'合算集計',p:0,money:false,sel:new Set(kind==='sum'&&flOn()?list().filter(s=>gamesOf(s.id).length&&hitFL(s)).map(s=>s.id):[]),a:'',b:''};pick=pin=null;sig='';t00=performance.now();$('ad').open=false;$('sheet').hidden=true;$('ac').append($('vw'),$('trend'));drawHome();scrollTo(0,0)};
@@ -715,7 +717,7 @@ const drawAgg=()=>{const sum=AG.kind==='sum',all=list().filter(s=>gamesOf(s.id).
  const O=P.map((x,i)=>i).sort((a,b)=>AG.money?P[b].m-P[a].m:P[b].t-P[a].t),Y=v=>`<span ${cls(v)}>${yen(v)}</span>`,pay=B.paid>0;
  $('at').innerHTML=`<table class="at"><thead><tr><th>名前</th><th>半荘</th><th>平均着順</th><th>通算</th>${pay?'<th>点数・チップ</th><th>収支</th>':''}</tr></thead><tbody>${O.map(i=>{const x=P[i];return `<tr><td style="--c:${hue(i)}">${esc(x.n)}</td><td>${x.g}</td><td>${x.g?(x.r/x.g).toFixed(2):'−'}</td><td><span ${cls(x.t)}>${pt(x.t)}</span></td>${pay?`<td>${Y(x.m)}</td><td>${Y(x.net)}</td>`:''}</tr>`}).join('')}</tbody></table>`;
  $('an').textContent=(pay?'「点数・チップ」は場代と個人ごとの金額を引く前、「収支」は引いたあとの金額です。':'')+(pay&&B.bare?`レートもチップも入っていない${B.bare}セットは、${AG.money?'この集計に入れていません。':'金額を0Pとしています。'}`:'');if($('ad').open)drawAll();chart()};
-const drawAll=()=>{const O=N.map((n,i)=>i);$('aw').innerHTML=`<table class="at" style="min-width:${52+O.length*68}px"><thead><tr><th></th>${O.map(i=>`<th style="box-shadow:inset 0 -3px ${hue(i)}">${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${S.games.map((g,k)=>`<tr><td style="border-left:0;padding-left:0">${k+1}<small>${esc(day(g.at))}</small></td>${O.map(m=>{const j=g.w.indexOf(m);return j<0?'<td>−</td>':`<td><span ${cls(g.pre.q[j])}>${fv(g.pre.q[j])}</span>${g.s[j]<0?'<small class="tb">トビ</small>':''}</td>`}).join('')}</tr>`).join('')}</tbody></table>`};
+const drawAll=()=>{const O=N.map((n,i)=>i);$('aw').innerHTML=`<table class="at" style="min-width:${52+O.length*68}px"><thead><tr><th></th>${O.map(i=>`<th style="box-shadow:inset 0 -3px ${hue(i)}">${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${S.games.map((g,k)=>`<tr><td style="border-left:0;padding-left:0">${k+1}<small>${esc(day(g.at))}</small></td>${O.map(m=>{const j=g.w.indexOf(m);return j<0?'<td>−</td>':`<td><span ${cls(g.pre.q[j])}>${fv(g.pre.q[j])}</span>${bust(g,j)?'<small class="tb">トビ</small>':''}</td>`}).join('')}</tr>`).join('')}</tbody></table>`};
 const setAG=x=>{Object.assign(AG,x);pick=pin=null;t00=performance.now();$('sheet').hidden=true;drawAgg()},byDay=(a,b)=>setAG({a,b,sel:new Set(a||b?list().filter(s=>gamesOf(s.id).length&&inDay(s,a,b)).map(s=>s.id):[])});
 $('oa').onclick=()=>openAgg('all');$('os').onclick=()=>openAgg('sum');$('ab').onclick=()=>home(1);$('ad').ontoggle=()=>{if(AG&&$('ad').open)drawAll()};
 document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>setAG({p:+b.dataset.ap}));document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>setAG({money:b.dataset.am==='1'}));
@@ -775,9 +777,9 @@ const range=()=>{const n=new Date(),y=n.getFullYear(),m=n.getMonth(),D=(...a)=>n
  return{y:[D(y,0,1),D(y+1,0,1)],y1:[D(y-1,0,1),D(y,0,1)],m:[D(y,m,1),D(y,m+1,1)],m1:[D(y,m-1,1),D(y,m,1)],free:[a?D(...a):null,b?D(b[0],b[1],b[2]+1):null]}[F.span]||[null,null]};
 const gather=()=>{const[a,b]=range(),keep=[N,RU],R=new Map();
  list().filter(s=>s.RU.p===F.p).forEach(s=>{N=s.N;RU=s.RU;gamesOf(s.id).forEach(g=>{const t=new Date(g.at);if(a&&t<a||b&&t>=b||(a||b)&&isNaN(t))return;const c=calc(g);
-  g.w.forEach((m,i)=>{const k=s.ids[m]||'n:'+nm(m);if(!R.has(k))R.set(k,[]);R.get(k).push({at:g.at,set:s.id,q:c.q[i],r:c.r[i],s:g.s[i]})})})});[N,RU]=keep;
+  g.w.forEach((m,i)=>{const k=s.ids[m]||'n:'+nm(m);if(!R.has(k))R.set(k,[]);R.get(k).push({at:g.at,set:s.id,q:c.q[i],r:c.r[i],s:g.z?null:g.s[i],b:bust(g,i)})})})});[N,RU]=keep;
  return[...R].map(([who,G])=>{G.sort((x,y)=>x.at<y.at?-1:x.at>y.at?1:0);const n=G.length,sum=f=>G.reduce((t,x)=>t+f(x),0),c=idx(F.p).map(k=>G.filter(x=>x.r===k+1).length);
-  return{who,nm:PPL.get(who)||who.replace(/^n:/,''),G,n,c,t:sum(x=>x.q),avg:sum(x=>x.r)/n,bust:G.filter(x=>x.s<0).length,hi:Math.max(...G.map(x=>x.s)),lo:Math.min(...G.map(x=>x.s))}}).sort((x,y)=>y.t-x.t)};
+  return{who,nm:PPL.get(who)||who.replace(/^n:/,''),G,n,c,t:sum(x=>x.q),avg:sum(x=>x.r)/n,bust:G.filter(x=>x.b).length,...(V=>V.length?{hi:Math.max(...V),lo:Math.min(...V)}:{hi:null,lo:null})(G.filter(x=>x.s!==null).map(x=>x.s))}}).sort((x,y)=>y.t-x.t)};
 const drawStats=()=>{const ok=gotG&&gotS,A=ok?gather():[],me=A.find(x=>x.who===F.who)||A.slice().sort((x,y)=>y.n-x.n)[0];
  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===F.p));$('fs').value=F.span;$('fd').hidden=F.span!=='free';$('fa').value=F.from;$('fb').value=F.to;
  $('fw').innerHTML=A.length?A.slice().sort((x,y)=>y.n-x.n).map(x=>`<option value="${esc(x.who)}"${x===me?' selected':''}>${esc(x.nm)}</option>`).join(''):'<option>記録なし</option>';$('fw').disabled=!A.length;
@@ -786,15 +788,15 @@ const drawStats=()=>{const ok=gotG&&gotS,A=ok?gather():[],me=A.find(x=>x.who===F
  const TS=tones(A.map(x=>x.who)),tc=PAL[TS[A.indexOf(me)]];$('sb').style=vars(tc);
  $('big').innerHTML=`<p><span class="nm pt8">${esc(me.nm)}</span></p><b>${pt(me.t)}</b><p>${[...new Set([full(me.G[0].at,true),full(me.G.at(-1).at,true)])].join('〜')}　${me.n}半荘</p>`;
  $('cs').style.gridTemplateColumns=`repeat(${F.p},minmax(0,1fr))`;$('cs').innerHTML=me.c.map((c,k)=>`<div><span>${k+1}着</span><b>${c}<small>回</small></b><i style="height:${c/me.n*56}px"></i><small>${per(c)}</small></div>`).join('');
- $('ts').innerHTML=[['平均着順',me.avg.toFixed(2)],['連対率',per(me.c[0]+me.c[1])],['1半荘の平均',pt(Math.round(me.t/me.n))],['飛び率',per(me.bust)],['最高得点',raw(me.hi)],['最低得点',raw(me.lo)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('ts').innerHTML=[['平均着順',me.avg.toFixed(2)],['連対率',per(me.c[0]+me.c[1])],['1半荘の平均',pt(Math.round(me.t/me.n))],['飛び率',per(me.bust)],['最高得点',me.hi===null?'−':raw(me.hi)],['最低得点',me.lo===null?'−':raw(me.lo)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  line1()};
 const line1=()=>{const v=$('ln'),W=v.clientWidth,n=run1.length;if(!W||!n)return;const H=210,l=48,R=14,t=12,b=26;let c=0;const Y0=[0,...run1.map(x=>c+=x.q)],lo=Math.min(...Y0),hi=Math.max(...Y0),ra=(hi-lo||100)/4,mg=10**Math.floor(Math.log10(ra)),st=[1,2,5,10].map(x=>x*mg).find(x=>x>=ra),a0=Math.floor(lo/st)*st,a1=Math.ceil(hi/st)*st||st;
  const X=k=>l+k*(W-l-R)/n,Y=q=>t+(a1-q)*(H-t-b)/(a1-a0),k=hit===null?n:Math.max(1,Math.min(n,hit)),ev=Math.ceil(30/(X(1)-X(0)));let s='';
  for(let q=a0;q<=a1+st/2;q+=st){const z=Math.abs(q)<st/2;s+=`<line x1="${l}" x2="${W-R}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(${z?'--soft':'--line'})"/><text x="${l-6}" y="${Y(q)+4}" text-anchor="end">${z?0:(q>0?'+':'−')+Math.abs(q)/10}</text>`}
- run1.forEach((x,i)=>{if(i&&x.set!==run1[i-1].set)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${t}" y2="${H-b}" stroke="var(--soft)" stroke-dasharray="3 4"/>`});
+ const cuts=run1.filter((x,i)=>i&&x.set!==run1[i-1].set).length<=20;run1.forEach((x,i)=>{if(cuts&&i&&x.set!==run1[i-1].set)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${t}" y2="${H-b}" stroke="var(--soft)" stroke-dasharray="3 4"/>`});
  for(let i=1;i<=n;i++)if(i===n||i%ev===0&&n-i>=ev)s+=`<text x="${X(i)}" y="${H-7}" text-anchor="middle">${i}</text>`;
  s+=`<polyline points="${Y0.map((q,i)=>X(i)+','+Y(q)).join(' ')}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(k)}" cy="${Y(Y0[k])}" r="6" fill="var(--c)" stroke="var(--bg)" stroke-width="2"/>`;
- v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.innerHTML=s;const g=run1[k-1];$('lt').textContent=`${k}半荘目（${full(g.at,true)}）　${g.r}着 ${raw(g.s)}点 ${pt(g.q)}　通算 ${pt(Y0[k])}`};
+ v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.innerHTML=s;const g=run1[k-1];$('lt').textContent=`${k}半荘目（${full(g.at,true)}）　${g.r}着 ${g.s===null?g.b?'トビ ':'':raw(g.s)+'点 '}${pt(g.q)}　通算 ${pt(Y0[k])}`};
 const setF=x=>{F={...F,...x};hit=null;try{localStorage.setItem('minna-mahjong-stats',JSON.stringify(F))}catch(e){}drawStats()};
 $('fs').innerHTML=SPAN.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setF({p:+b.dataset.p}));
@@ -900,10 +902,10 @@ const sec=a=>Math.round((Date.parse(a)||0)/1000),iso=n=>new Date(n*1000).toISOSt
 const shrink=m=>{const K=c=>Object.keys(m).filter(k=>k.startsWith(c+'/')),S=K('sets').sort((a,b)=>m[a].at<m[b].at?-1:1).map(k=>k.slice(5));
  K('games').forEach(k=>{const x=m[k].k||'main';if(!S.includes(x))S.push(x)});
  return[1,K('people').map(k=>[+k.slice(8),m[k].name]),S.map(id=>{const x=m['sets/'+id]||{},I=x.ids||[],y=okPay(x.money);return[x.name||'',sec(x.at),I.map(k=>k?+k.slice(1):0),I.length&&I.every(Boolean)?0:x.names||N,x.rule||RU0,x.order||0,JSON.stringify(y)===JSON.stringify(okPay(PAY0))?0:y]}),
-  K('games').map(k=>m[k]).sort((a,b)=>a.at<b.at?-1:1).map(g=>[S.indexOf(g.k||'main'),g.w||[0,1,2,3],g.p.map(v=>v/100),sec(g.at),g.o||0,g.f&&Object.keys(g.f).length?g.f:0])]};
+  K('games').map(k=>m[k]).sort((a,b)=>a.at<b.at?-1:1).map(g=>g.q?[S.indexOf(g.k||'main'),g.w,g.q,sec(g.at),0,0,g.b||[]]:[S.indexOf(g.k||'main'),g.w||[0,1,2,3],g.p.map(v=>v/100),sec(g.at),g.o||0,g.f&&Object.keys(g.f).length?g.f:0])]};
 const expand=a=>{if(!Array.isArray(a)||a[0]!==1&&a[0]!==2)throw 0;one=a[0]===2;const m={},P={},t=new Date().toISOString();a[1].forEach(([n,x])=>{if(!Number.isInteger(n)||n<1||typeof x!=='string'||!x)throw 0;P[n]=x.slice(0,8);m['people/p'+n]={name:P[n],at:t}});
  const id=a[2].map((x,i)=>'s'+i+'b'+x[1].toString(36));a[2].forEach(([name,at,I,n,rule,order,money],i)=>{m['sets/'+id[i]]={name:String(name).slice(0,20),at:iso(at),ids:I.map(k=>k?'p'+k:null),names:n?n.map(x=>String(x).slice(0,8)):I.map(k=>P[k]||'？'),rule,...(order?{order}:{}),...(money?{money}:{})}});
- a[3].forEach(([k,w,p,at,o,f],i)=>{if(!id[k]||!four(w)||!Array.isArray(p)||p.length!==w.length||!p.every(Number.isInteger))throw 0;m['games/b'+i+'-'+at.toString(36)]={k:id[k],w,p:p.map(v=>v*100),at:iso(at),...(o?{o}:{}),...(f?{f}:{})}});return clean(m)};
+ a[3].forEach(([k,w,p,at,o,f,b],i)=>{if(!id[k]||!four(w)||!Array.isArray(p)||p.length!==w.length||!p.every(Number.isInteger))throw 0;m['games/b'+i+'-'+at.toString(36)]={k:id[k],w,...(Array.isArray(b)?{q:p,b}:{p:p.map(v=>v*100)}),at:iso(at),...(o?{o}:{}),...(f?{f}:{})}});return clean(m)};
 const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
 const to64=b=>{let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const token=async(m,v=1)=>{const b=new TextEncoder().encode(JSON.stringify([v,...shrink(m).slice(1)]));try{return'd'+to64(await pipe(b,new CompressionStream('deflate-raw')))}catch(e){return'j'+to64(b)}};
@@ -920,9 +922,10 @@ const relink2=async()=>{const m=mem,id=sid,G=Object.keys(m).filter(k=>k.startsWi
 // 受け取ったセットを、いまの記録に加える。同じ名前の人は同じ人として扱い、同じセットなら入れ替える
 const merge=m=>{const o={...mem},P={};let n=Math.max(0,...Object.keys(o).filter(k=>k.startsWith('people/p')).map(k=>+k.slice(8)));
  Object.keys(m).filter(k=>k.startsWith('people/')).forEach(k=>{const e=Object.keys(o).find(j=>j.startsWith('people/')&&o[j].name===m[k].name&&!Object.values(P).includes(j.slice(7)));if(e)P[k.slice(7)]=e.slice(7);else{const j='p'+ ++n;P[k.slice(7)]=j;o['people/'+j]=m[k]}});
- const K=Object.keys(m).find(k=>k.startsWith('sets/')),x=m[K],old=Object.keys(o).find(k=>k.startsWith('sets/')&&sec(o[k].at)===sec(x.at)),id=old?old.slice(5):'s'+newId();let had=0;
- if(old)Object.keys(o).forEach(k=>{if(k.startsWith('games/')&&(o[k].k||'main')===id){delete o[k];had++}});
- o['sets/'+id]={...x,ids:x.ids.map(k=>k&&P[k]||null),...(old&&o[old].money?{money:o[old].money}:{})};Object.keys(m).filter(k=>k.startsWith('games/')).forEach(k=>o['games/'+newId()+k.slice(6).replace(/\W/g,'')]={...m[k],k:id});return{o,had,old:!!old}};
+ let had=0,olds=0,z=0;const K=Object.keys(m).filter(k=>k.startsWith('sets/')),was0=Object.keys(o);
+ K.forEach(K1=>{const x=m[K1],old=was0.find(k=>k.startsWith('sets/')&&o[k]&&sec(o[k].at)===sec(x.at)),id=old?old.slice(5):'s'+newId()+(K.length>1?'n'+z++:'');
+  if(old){olds++;was0.forEach(k=>{if(k.startsWith('games/')&&o[k]&&(o[k].k||'main')===id){delete o[k];had++}})}
+  o['sets/'+id]={...x,ids:x.ids.map(k=>k&&P[k]||null),...(old&&o[old].money?{money:o[old].money}:{})};Object.keys(m).filter(k=>k.startsWith('games/')&&(K.length<2||(m[k].k||'main')===K1.slice(5))).forEach(k=>o['games/'+newId()+k.slice(6).replace(/\W/g,'')]={...m[k],k:id})});return{o,had,old:olds>0,olds,sets:K.length}};
 const sent=()=>{try{localStorage.setItem(SENT,JSON.stringify({n:count(mem)}))}catch(e){}note()};
 $('bl').onclick=()=>setTimeout(sent);
 $('bc').onclick=async()=>{try{await navigator.clipboard.writeText(say64);sent();toast('控えのリンクをコピーしました')}catch(e){$('bi').value=link;$('bi').closest('details').open=true;$('bi').select();toast('自動でコピーできませんでした。欄のリンクをコピーしてください')}};
@@ -930,9 +933,9 @@ const packed=()=>JSON.stringify({app:'mahjong-score',v:1,data:mem});
 $('bs').onclick=async()=>{const d=new Date(),name='mahjong_backup_'+[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('')+'.json';try{await saver.save({filename:name,data:new Blob([packed()],{type:'application/json'})});toast('控えを保存しました')}catch(e){if(e?.code!=='declined')toast('保存できませんでした。「控えをLINEに送る」をお使いください')}};
 // 受け取った控えは、内容を見せて確かめてから入れ替える
 const BAD='控えを読み込めませんでした。リンクやファイルが途中で切れていないか確認してください';
-const offer=async t=>{try{let m;one=false;const q=/#b=([\w-]+)/.exec(t);if(q)m=await untoken(q[1]);else{const o=JSON.parse(t);if(o.app!=='mahjong-score')throw 0;m=clean(o.data)}const n=count(m);if(!n)throw 0;
+const offer=async t=>{try{let m;one=false;const q=/#b=([\w-]+)/.exec(t);if(q)m=await untoken(q[1]);else{const o=JSON.parse(t);if(o.app!=='mahjong-score')throw 0;m=clean(o.data);one=o.add===true}const n=count(m);if(!n)throw 0;
  const same=JSON.stringify(shrink(m))===JSON.stringify(shrink(mem)),a=Object.keys(m).filter(k=>k.startsWith('games/')).map(k=>m[k].at).sort(),x=full(a[0],true),y=full(a.at(-1),true),had=count(mem);coming=m;let add=null;if(one)add=merge(m),coming=add.o;
- home(1);$('rt').textContent=`控えの中身：${x===y?x:x+'〜'+y}、${n}半荘`;$('rw').textContent=same?'いまの記録と同じ内容です。読み込む必要はありません。':had?`いまこの端末にある${had}半荘の記録は消えて、控えの内容に入れ替わります。`:'この端末にはまだ記録がありません。読み込むと、続きから使えます。';if(add)$('rw').textContent=add.old?`同じセットがこの端末にもあります（${add.had}半荘）。読み込むと、受け取った内容に入れ替わります。ほかのセットは変わりません。`:'この端末の記録に、このセットを追加します。いまの記録は変わりません。';$('rh').textContent=add?'この記録を読み込みますか？':'この控えを読み込みますか？';$('ry').hidden=same;$('rn').textContent=same?'閉じる':'やめる';$('rb').hidden=false;$('bi').value='';scrollTo(0,0)}
+ home(1);$('rt').textContent=`控えの中身：${x===y?x:x+'〜'+y}、${n}半荘`;$('rw').textContent=same?'いまの記録と同じ内容です。読み込む必要はありません。':had?`いまこの端末にある${had}半荘の記録は消えて、控えの内容に入れ替わります。`:'この端末にはまだ記録がありません。読み込むと、続きから使えます。';if(add)$('rw').textContent=add.sets>1?`いまの記録に、${add.sets}セットを追加します。いまの記録は消えません。${add.old?`このうち${add.olds}セットは前にも取り込んでいるので、新しい内容に入れ替わります。`:''}`:add.old?`同じセットがこの端末にもあります（${add.had}半荘）。読み込むと、受け取った内容に入れ替わります。ほかのセットは変わりません。`:'この端末の記録に、このセットを追加します。いまの記録は変わりません。';$('rh').textContent=add?'この記録を読み込みますか？':'この控えを読み込みますか？';$('ry').hidden=same;$('rn').textContent=same?'閉じる':'やめる';$('rb').hidden=false;$('bi').value='';scrollTo(0,0)}
  catch(e){toast(BAD)}};
 $('rn').onclick=()=>{coming=null;$('rb').hidden=true};
 $('ry').onclick=()=>{const m=coming,was=mem;if(!m)return;coming=null;$('rb').hidden=true;try{store(m);if(!one)sent();toast(one?'記録を追加しました':count(m)+'半荘分を読み込みました','元に戻す',()=>{try{store(was)}catch(e){toast('元に戻せませんでした')}})}catch(e){toast('保存できませんでした。ブラウザの設定で、データの保存が止められている可能性があります')}};
@@ -949,7 +952,7 @@ draw();
  sx.onSnapshot(q=>{sc=sx;gotS=true;RAW=q.docs.map(d=>({id:d.id,x:d.data()}));remap();first()},()=>{state='読み込めませんでした。開き直してください';draw()});
  const c=db.collection('games'),slow=setTimeout(()=>{if(!col){state='読み込みに時間がかかっています…';draw()}},10000);
  c.onSnapshot(q=>{clearTimeout(slow);col=c;gotG=true;
-  ALL=q.docs.map(d=>{const x=d.data();return{id:d.id,k:typeof x.k==='string'&&x.k?x.k:'main',at:String(x.at||''),w:four(x.w)?x.w.slice():[0,1,2,3],s:(Array.isArray(x.p)?x.p:[]).map(n=>Math.round(Number(n)/100)),o:four(x.o)?x.o.slice():null,f:x.f&&typeof x.f==='object'?{...x.f}:{}}}).map(g=>g.o&&!g.o.every(m=>g.w.includes(m))?{...g,o:null}:g).filter(g=>g.s.length===g.w.length&&g.s.every(Number.isFinite)).sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);
+  ALL=q.docs.map(d=>{const x=d.data();return{id:d.id,k:typeof x.k==='string'&&x.k?x.k:'main',at:String(x.at||''),w:four(x.w)?x.w.slice():[0,1,2,3],...(Array.isArray(x.q)?{s:x.q.map(Number),z:Array.isArray(x.b)?x.b:[]}:{s:(Array.isArray(x.p)?x.p:[]).map(n=>Math.round(Number(n)/100))}),o:four(x.o)?x.o.slice():null,f:x.f&&typeof x.f==='object'?{...x.f}:{}}}).map(g=>g.o&&!g.o.every(m=>g.w.includes(m))?{...g,o:null}:g).filter(g=>g.s.length===g.w.length&&g.s.every(Number.isFinite)).sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);
   first()},()=>{clearTimeout(slow);col=null;state='読み込めませんでした。開き直してください';draw()});
 })();
 }
