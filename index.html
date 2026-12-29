@@ -134,6 +134,9 @@ b,strong,th{font-weight:500}select,input{font-family:inherit}.page{padding-top:1
 @media(max-height:660px){#t2 .lcd{grid-auto-rows:minmax(40px,1fr)}#t2 .seat b{font-size:27px}}
 .ct b.sm{font-size:19px!important}.ck[hidden]{display:none}#toast{pointer-events:none}#toast button{pointer-events:auto}#t4,#t5{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}.ct button[aria-pressed=true]{border-top-color:var(--c)!important}#eb .cn{text-align:left;font-weight:400}
 .sd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sd .btn{justify-content:center;min-height:50px;font-size:15px;padding-inline:4px}.sd .w{grid-column:1/-1;font-size:16px}.sd .btn:disabled{opacity:.5}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}.tri .btn{padding:0 4px}.seg.s3{grid-template-columns:repeat(3,1fr)}#zp,#as{border:1px solid var(--line);border-radius:4px;padding:4px 12px 14px;margin-top:10px}#as{padding-top:12px}#as p{margin:0}#zp .seg,#ag .seg{margin-top:10px}#zi{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 0}#ab{width:100%;margin-bottom:12px;color:var(--act);border-color:var(--act)}
+#yl2{max-height:264px;overflow-y:auto;margin-top:10px}#yl2 label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--line);font-size:15px}#yl2 input{width:20px;height:20px;margin:0;accent-color:#a8822f}#yl2 small{white-space:nowrap}
+#ae{margin:14px 0}#aq,#ac{margin-top:14px}#ag h2{margin-top:26px}#at,#aw{overflow-x:auto}.at{table-layout:auto}.at td,.at th{font-size:14px;padding:9px 3px;white-space:nowrap}.at th{font-size:12px;font-weight:400;color:var(--soft)}.at th:first-child,.at td:first-child{width:auto}.at td:first-child{border-left:5px solid var(--c);padding-left:8px}#ad{margin-top:18px}#ad summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--act)}#aw{max-height:64vh}#aw thead th{position:sticky;top:0;background:var(--bg)}.tb{display:inline-block!important;font-size:10px;line-height:1.4;padding:0 5px;border-radius:9px;background:#e9b93a;color:#5a1010}
 #bk{margin-top:32px}#bk .two{margin-top:0}#bk details{margin-top:12px}#bk summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--act)}#bo{width:100%;margin-top:8px}#bf{display:flex;gap:8px;margin-top:8px}#bf input{flex:1}#bl{width:100%;justify-content:center;min-height:50px;margin-bottom:8px}#bn.warn{color:var(--act)}#rb{border:1px solid var(--act);border-radius:4px;padding:14px;margin-bottom:14px}#rb h2{margin-top:0}#ry{background:var(--gold);color:#fff}#bk button:disabled{opacity:.5}
 /* ==== 配布用: プラチナ。銀の帯と淡い影。名前は人ごとの色の面 */
 :root{color-scheme:light;--bg:#faf6ec;--ink:#241b0a;--soft:#7a6a48;--key:#fff;--line:#e2d6b8;--lcd:#fff;--lcd2:#eef1f4;--px:#241b0a;--red:#c0202e;--act:#7d5c18;--gold:linear-gradient(105deg,#b8923f,#ead59c 32%,#fdf6dc 48%,#dcbd72 66%,#a9812f);--metal:linear-gradient(100deg,#b08a3c,#e6cf94 30%,#fbf3d6 46%,#dcc07c 62%,#a47c2e);--row:linear-gradient(180deg,#fff,#f8f1e0);--sh:0 1px 0 #cdb67c80,0 5px 12px #5c44181f}
@@ -151,9 +154,21 @@ body::after{background:linear-gradient(165deg,#fff,#f1e7d0 55%,#fbf7ec)}
 #book summary,#bk summary{text-decoration:underline;text-underline-offset:4px}
 .ck2{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}.page .ck2 input{flex:none;width:20px;height:20px;accent-color:#a8822f}
 #bl2{width:100%;justify-content:center;min-height:50px;font-size:16px}
+#zp,#as{background:#ffffffb3}#send #bl4{grid-column:1/-1}.at td:first-child{font-weight:500}
 </style>
 <nav class="tabs" id="nav0"><div role="tablist" aria-label="画面の切り替え"><button role="tab" id="h0" aria-controls="stats" aria-selected="true"><svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19V11M12 19V4M19 19v-6"/></svg>集計</button><button role="tab" id="h1" aria-controls="home" aria-selected="false" tabindex="-1"><svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 11h16M4 17h9"/></svg>記録</button><button role="tab" id="h2" aria-controls="guide" aria-selected="false" tabindex="-1"><svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a8 8 0 1 0 .01 0M9.6 9a2.5 2.5 0 1 1 3.4 2.3c-.8.4-1 .8-1 1.6M12 15.4v.3"/></svg>使い方</button></div></nav>
-<div class="page" id="home" role="tabpanel" aria-labelledby="h1" hidden><h1>麻雀の記録</h1><div id="rb" role="region" aria-label="控えの読み込み" hidden><h2 id="rh">この控えを読み込みますか？</h2><p id="rt"></p><p id="rw"></p><div class="two"><button class="btn" id="rn">やめる</button><button class="btn" id="ry">読み込む</button></div></div><div class="two"><button class="btn new" id="new4" disabled>新しい四麻セット</button><button class="btn new" id="new3" disabled>新しい三麻セット</button></div><p class="note" id="hs">読み込み中です…</p><div id="cards"></div><section id="bk"><h2>控え</h2><p>記録はこの端末のブラウザだけに残ります。控えを自分のLINEに送っておくと、記録が消えても機種変更しても、リンクを押して戻せます。</p><p class="note" id="bn" hidden></p><a class="btn go" id="bl" target="_blank" rel="noopener" hidden>控えをLINEに送る</a><p class="note" id="bx" hidden>記録が多いため、リンクにできません。「ファイルに保存」で控えを残してください。</p><div class="two"><button class="btn" id="bc">リンクをコピー</button><button class="btn" id="bs" hidden>ファイルに保存</button></div><p class="note">リンクを受け取った人は、中の名前と点数を見られます。自分だけのトークに送ってください。</p><details><summary>控えから戻す</summary><p class="note">LINEのリンクを押すか、ここに貼り付けます。ホーム画面のアイコンから使っている人は、貼り付けてください。</p><form id="bf"><input class="btn" id="bi" placeholder="控えのリンクを貼り付け" aria-label="控えのリンク" autocomplete="off"><button class="btn">確認する</button></form><button class="btn" id="bo">控えのファイルを選ぶ</button><input type="file" id="bfile" accept=".json,application/json" hidden></details></section></div>
+<div class="page" id="home" role="tabpanel" aria-labelledby="h1" hidden><h1 id="ht">麻雀の記録</h1><div id="hl"><div id="rb" role="region" aria-label="控えの読み込み" hidden><h2 id="rh">この控えを読み込みますか？</h2><p id="rt"></p><p id="rw"></p><div class="two"><button class="btn" id="rn">やめる</button><button class="btn" id="ry">読み込む</button></div></div><div class="two"><button class="btn new" id="new4" disabled>新しい四麻セット</button><button class="btn new" id="new3" disabled>新しい三麻セット</button></div><div class="tri" id="tb"><button class="btn" id="zo" aria-expanded="false" aria-controls="zp">絞り込み</button><button class="btn" id="oa">全件集計</button><button class="btn" id="os">合算集計</button></div>
+<div id="zp" hidden><div class="fl"><label for="za">開始日<input class="btn" type="date" id="za"></label><label for="zb">終了日<input class="btn" type="date" id="zb"></label></div><div class="tri"><button class="btn" id="zm">今月</button><button class="btn" id="zy">今年</button><button class="btn" id="zd">日付を消す</button></div>
+<div class="fl"><label for="zt">セットの名前<input class="btn" id="zt" maxlength="20" placeholder="例：年末" autocomplete="off"></label><label for="zw">参加した人<select class="btn" id="zw"></select></label></div>
+<div class="seg s3" role="group" aria-label="種類"><button data-z="0">すべて</button><button data-z="4">四麻</button><button data-z="3">三麻</button></div></div>
+<p class="note" id="zi" hidden><span></span><button class="btn" id="zc">絞り込みをやめる</button></p>
+<p class="note" id="hs">読み込み中です…</p><div id="cards"></div><section id="bk"><h2>控え</h2><p>記録はこの端末のブラウザだけに残ります。控えを自分のLINEに送っておくと、記録が消えても機種変更しても、リンクを押して戻せます。</p><p class="note" id="bn" hidden></p><a class="btn go" id="bl" target="_blank" rel="noopener" hidden>控えをLINEに送る</a><p class="note" id="bx" hidden>記録が多いため、リンクにできません。「ファイルに保存」で控えを残してください。</p><div class="two"><button class="btn" id="bc">リンクをコピー</button><button class="btn" id="bs" hidden>ファイルに保存</button></div><p class="note">リンクを受け取った人は、中の名前と点数を見られます。自分だけのトークに送ってください。</p><details><summary>控えから戻す</summary><p class="note">LINEのリンクを押すか、ここに貼り付けます。ホーム画面のアイコンから使っている人は、貼り付けてください。</p><form id="bf"><input class="btn" id="bi" placeholder="控えのリンクを貼り付け" aria-label="控えのリンク" autocomplete="off"><button class="btn">確認する</button></form><button class="btn" id="bo">控えのファイルを選ぶ</button><input type="file" id="bfile" accept=".json,application/json" hidden></details></section></div>
+<div id="ag" hidden><button class="btn" id="ab">記録の一覧に戻る</button>
+<div id="as"><p>集計する日を選んでください。</p><div class="fl"><label for="ya">開始日<input class="btn" type="date" id="ya"></label><label for="yb">終了日<input class="btn" type="date" id="yb"></label></div><div class="tri"><button class="btn" id="ym">今月</button><button class="btn" id="yy">今年</button><button class="btn" id="yn">全部外す</button></div><div id="yl2"></div></div>
+<div class="seg s3" role="group" aria-label="種類"><button data-ap="0">すべて</button><button data-ap="4">四麻</button><button data-ap="3">三麻</button></div>
+<div class="seg" role="group" aria-label="集計する内容"><button data-am="0">点数</button><button data-am="1">金額（点数とチップ）</button></div>
+<p id="ae"></p><div id="ax"><div class="sd" id="aq"><button class="btn go" id="aimg">画像を送る</button><button class="btn go" id="agif">動画を送る</button></div><div id="ac"></div>
+<h2>合計</h2><div id="at"></div><p class="note" id="an"></p><details id="ad"><summary>半荘ごとの成績を見る</summary><div id="aw"></div></details></div></div></div>
 <div class="page" id="stats" role="tabpanel" aria-labelledby="h0"><h1>人ごとの集計</h1>
 <div class="fl"><div class="seg" role="group" aria-label="種類"><button data-p="4" aria-pressed="true">四麻</button><button data-p="3" aria-pressed="false">三麻</button></div>
 <label for="fw">人<select class="btn" id="fw"></select></label><label for="fs">期間<select class="btn" id="fs"></select></label></div>
@@ -170,9 +185,9 @@ body::after{background:linear-gradient(165deg,#fff,#f1e7d0 55%,#fbf7ec)}
 <section id="q5"><h2>成績の計算</h2><svg class="fig" viewBox="0 0 360 140" role="img" aria-label="トップの成績が、点数分プラス5.9、ウマ30、オカ20の合計で55.9になる図"><text x="180" y="18" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">35900点でトップだった人の成績</text><rect x="30" y="34" width="52" height="40" fill="#e5533d"/><text x="56.0" y="60" font-size="15" fill="#fff" text-anchor="middle" font-weight="800">+5.9</text><text x="56.0" y="92" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="500">点数の分</text><rect x="84" y="34" width="146" height="40" fill="#0a5fd0"/><text x="157.0" y="60" font-size="15" fill="#fff" text-anchor="middle" font-weight="800">+30</text><text x="157.0" y="92" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="500">ウマ（1着）</text><rect x="232" y="34" width="98" height="40" fill="#1f8a63"/><text x="281.0" y="60" font-size="15" fill="#fff" text-anchor="middle" font-weight="800">+20</text><text x="281.0" y="92" font-size="13" fill="var(--ink)" text-anchor="middle" font-weight="500">オカ</text><text x="180" y="126" font-size="20" fill="var(--ink)" text-anchor="middle" font-weight="800">合計　+55.9</text></svg><p>25000点持ち、30000点返し、ウマ10-30の例です。返しの30000点を超えた分に、順位ごとの<b>ウマ</b>と、トップだけがもらえる<b>オカ</b>を足します。1000点が1.0です。</p><table><thead><tr><th>着順</th><th>持ち点</th><th>点数の分</th><th>ウマ・オカ</th><th>成績</th></tr></thead><tbody><tr><td>1着</td><td>35900</td><td>+5.9</td><td>+50</td><td><b>+55.9</b></td></tr><tr><td>2着</td><td>28500</td><td>−1.5</td><td>+10</td><td><b>+8.5</b></td></tr><tr><td>3着</td><td>22100</td><td>−7.9</td><td>−10</td><td><b class="neg">−17.9</b></td></tr><tr><td>4着</td><td>13500</td><td>−16.5</td><td>−30</td><td><b class="neg">−46.5</b></td></tr></tbody></table><p>4人の成績を足すと、必ず0になります。</p><p>「ルール」の「端数処理」を<b>五捨六入</b>にすると、500点以下は切り捨て、600点以上は切り上げて、成績を1点単位にします。端数の分はトップで調整します。上の例なら、2着 +8、3着 −18、4着 −47、1着は合計が0になるように +57 です。</p></section>
 <section id="q6"><h2>同点と飛び</h2><svg class="fig" viewBox="0 0 360 196" role="img" aria-label="起家から席順に数えて、同点なら早い人が上の順位になる図"><rect x="134" y="66" width="92" height="64" rx="10" fill="#0b6b4f" stroke="#084a37" stroke-width="3"/><text x="180" y="103" font-size="16" fill="#fff" text-anchor="middle" font-weight="800">卓</text><circle cx="180" cy="170" r="23" fill="var(--act)" stroke="var(--act)" stroke-width="2"/><text x="180" y="175" font-size="14" fill="#241b0a" text-anchor="middle" font-weight="800">A</text><circle cx="276" cy="98" r="23" fill="var(--key)" stroke="var(--line)" stroke-width="2"/><text x="276" y="103" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">B</text><circle cx="180" cy="28" r="23" fill="var(--key)" stroke="var(--line)" stroke-width="2"/><text x="180" y="33" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">C</text><circle cx="84" cy="98" r="23" fill="var(--key)" stroke="var(--line)" stroke-width="2"/><text x="84" y="103" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">D</text><path d="M206 163L256 124M247.1 125.5L256 124L252.4 132.3" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 74L206 38M209.9 46.1L206 38L214.9 39.1" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M154 38L104 74M112.9 72.9L104 74L107.9 65.9" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="116" y="176" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">起家</text><circle cx="201" cy="190" r="11.5" fill="#d7263d" stroke="var(--bg)" stroke-width="2"/><text x="201" y="195" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">1</text><circle cx="303" cy="98" r="11.5" fill="#d7263d" stroke="var(--bg)" stroke-width="2"/><text x="303" y="103" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">2</text><circle cx="207" cy="14" r="11.5" fill="#d7263d" stroke="var(--bg)" stroke-width="2"/><text x="207" y="19" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">3</text><circle cx="57" cy="98" r="11.5" fill="#d7263d" stroke="var(--bg)" stroke-width="2"/><text x="57" y="103" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">4</text></svg><p>「ルール」で決められます。必要な半荘だけ、記録の前に質問が出ます。</p><dl><dt>順位点を分ける</dt><dd>同点の人どうしで、ウマとオカを等分します。</dd><dt>上家取り</dt><dd>起家（最初の親）から席順に数えて、早い人が上の順位です。図では A → B → C → D の順に優先します。</dd><dt>飛びのペナルティ</dt><dd>0点未満になった人が、飛ばした人かトップに決めた分を払います。0点ちょうどは飛びません。</dd></dl></section>
 <section id="q7"><h2>まちがえたとき</h2><svg class="fig" viewBox="0 0 360 150" role="img" aria-label="半荘記録で番号を押すと点数入力に戻り、直すか削除できる図"><rect x="6" y="8" width="166" height="104" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="89" y="30" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">半荘記録</text><rect x="18" y="42" width="40" height="30" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="38.0" y="62.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">3</text><text x="94" y="62" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="500">+50.5</text><text x="144" y="62" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="500">+7.4</text><rect x="18" y="76" width="40" height="30" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="38.0" y="96.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">4</text><text x="94" y="96" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="500">+60.5</text><text x="144" y="96" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="500">−7.3</text><circle cx="38" cy="57" r="24" fill="none" stroke="#d7263d" stroke-width="3"/><path d="M178 60L202 60M194.1 55.7L202 60L194.1 64.3" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="210" y="8" width="144" height="42" rx="9" fill="var(--act)" stroke="var(--act)" stroke-width="1.5"/><text x="282.0" y="34.0" font-size="14" fill="#241b0a" text-anchor="middle" font-weight="800">修正を保存</text><rect x="210" y="62" width="144" height="42" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="282.0" y="88.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">この回を削除</text><text x="89" y="138" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">番号を押す</text><text x="282" y="138" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">直す・消す</text></svg><ol><li>「半荘記録」で、直したい半荘の番号を押します。</li><li>点数を直して「修正を保存」を押します。消すなら「この回を削除」です。</li></ol><p>消した直後は、画面の下に出る「元に戻す」で戻せます。「このセットを削除」は、セットの記録が全部消えるので気をつけてください。</p></section>
-<section id="q8"><h2>LINEで報告する</h2><svg class="fig" viewBox="0 0 360 150" role="img" aria-label="画像を保存し、LINEを開き、写真から選んで送る3つの手順の図"><rect x="4" y="10" width="106" height="96" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><circle cx="8" cy="14" r="11.5" fill="#d7263d" stroke="var(--bg)" stroke-width="2"/><text x="8" y="19" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">1</text><text x="57" y="40" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">LINEで</text><text x="57" y="62" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">画像を送る</text><text x="57" y="90" font-size="13" fill="var(--soft)" text-anchor="middle" font-weight="500">自動で保存</text><rect x="127" y="10" width="106" height="96" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><circle cx="131" cy="14" r="11.5" fill="#d7263d" stroke="var(--bg)" stroke-width="2"/><text x="131" y="19" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">2</text><text x="180" y="40" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">LINEを</text><text x="180" y="62" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">開く</text><text x="180" y="90" font-size="13" fill="var(--soft)" text-anchor="middle" font-weight="500">相手を選ぶ</text><rect x="250" y="10" width="106" height="96" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><circle cx="254" cy="14" r="11.5" fill="#d7263d" stroke="var(--bg)" stroke-width="2"/><text x="254" y="19" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">3</text><text x="303" y="40" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">写真から</text><text x="303" y="62" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">選ぶ</text><text x="303" y="90" font-size="13" fill="var(--soft)" text-anchor="middle" font-weight="500">送信</text><path d="M112 58L124 58M116.1 53.7L124 58L116.1 62.3" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M235 58L247 58M239.1 53.7L247 58L239.1 62.3" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="180" y="136" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="500">文章だけなら「文章で送る」を1回押すだけ</text></svg><ol><li>「報告用」で「LINEで画像を送る」か「LINEで動画を送る」を押します。</li><li>共有の画面が出たら、LINEと送る相手を選べば完了です。保存だけされたときは、「LINEを開く」を押して送る相手を選びます。</li><li>写真のボタンから、今保存した画像か動画を選んで送ります。</li></ol><p>グラフの途中の半荘を押すと、その時点の順位の画像になります。もう一度動かすには「グラフを動かす」を押します。</p></section>
+<section id="q8"><h2>LINEで報告する</h2><svg class="fig" viewBox="0 0 360 150" role="img" aria-label="画像を保存し、LINEを開き、写真から選んで送る3つの手順の図"><rect x="4" y="10" width="106" height="96" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><circle cx="8" cy="14" r="11.5" fill="#d7263d" stroke="var(--bg)" stroke-width="2"/><text x="8" y="19" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">1</text><text x="57" y="40" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">LINEで</text><text x="57" y="62" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">画像を送る</text><text x="57" y="90" font-size="13" fill="var(--soft)" text-anchor="middle" font-weight="500">自動で保存</text><rect x="127" y="10" width="106" height="96" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><circle cx="131" cy="14" r="11.5" fill="#d7263d" stroke="var(--bg)" stroke-width="2"/><text x="131" y="19" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">2</text><text x="180" y="40" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">LINEを</text><text x="180" y="62" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">開く</text><text x="180" y="90" font-size="13" fill="var(--soft)" text-anchor="middle" font-weight="500">相手を選ぶ</text><rect x="250" y="10" width="106" height="96" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><circle cx="254" cy="14" r="11.5" fill="#d7263d" stroke="var(--bg)" stroke-width="2"/><text x="254" y="19" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">3</text><text x="303" y="40" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">写真から</text><text x="303" y="62" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">選ぶ</text><text x="303" y="90" font-size="13" fill="var(--soft)" text-anchor="middle" font-weight="500">送信</text><path d="M112 58L124 58M116.1 53.7L124 58L116.1 62.3" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M235 58L247 58M239.1 53.7L247 58L239.1 62.3" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="180" y="136" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="500">動画も同じ手順で送れます</text></svg><ol><li>「報告用」で「LINEで画像を送る」か「LINEで動画を送る」を押します。</li><li>共有の画面が出たら、LINEと送る相手を選べば完了です。保存だけされたときは、「LINEを開く」を押して送る相手を選びます。</li><li>写真のボタンから、今保存した画像か動画を選んで送ります。</li></ol><p>グラフの途中の半荘を押すと、その時点の順位の画像になります。もう一度動かすには「グラフを動かす」を押します。</p></section>
 <section id="q11"><h2>精算する</h2><svg class="fig" viewBox="0 0 360 150" role="img" aria-label="成績かけるレートにチップを足し、場代を引くと収支になる図"><rect x="4" y="8" width="104" height="80" rx="10" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="56" y="30" font-size="14" font-weight="800" fill="var(--ink)" text-anchor="middle">成績</text><text x="56" y="52" font-size="13" fill="var(--soft)" text-anchor="middle">+55.9 × 50P</text><text x="56" y="77" font-size="18" font-weight="800" fill="var(--ink)" text-anchor="middle">+2,795</text><rect x="128" y="8" width="104" height="80" rx="10" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="180" y="30" font-size="14" font-weight="800" fill="var(--ink)" text-anchor="middle">チップ</text><text x="180" y="52" font-size="13" fill="var(--soft)" text-anchor="middle">3枚 × 100P</text><text x="180" y="77" font-size="18" font-weight="800" fill="var(--ink)" text-anchor="middle">+300</text><rect x="252" y="8" width="104" height="80" rx="10" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="304" y="30" font-size="14" font-weight="800" fill="var(--ink)" text-anchor="middle">場代</text><text x="304" y="52" font-size="13" fill="var(--soft)" text-anchor="middle">1人分</text><text x="304" y="77" font-size="18" font-weight="800" fill="var(--ink)" text-anchor="middle">−1,000</text><text x="118" y="54" font-size="18" font-weight="800" fill="var(--soft)" text-anchor="middle">＋</text><text x="242" y="54" font-size="18" font-weight="800" fill="var(--soft)" text-anchor="middle">−</text><rect x="90" y="104" width="180" height="40" rx="9" fill="var(--act)"/><text x="180" y="130" font-size="17" font-weight="800" fill="#241b0a" text-anchor="middle">収支　+2,095P</text></svg><ol><li>セットの「精算」を開き、レート、チップ、場代を入れます。使わないものは空欄のままで構いません。</li><li>チップは、名前を押して枚数を打ち、「次の人」で続けて入れます。払った人は「±」でマイナスにします。最後の1人は自動で決まります。</li><li>飲食代など人によって違う金額は、「個人ごとの金額」に入れます。入れた分は、その人の収支から引かれます。</li><li>「全員の〜を保存」を押すと、収支の表に入ります。</li></ol><p>下の「LINEで送る」から、精算の画像と、動画、成績の画像を送れます。レートと場代の分け方は、次のセットに引き継がれます。</p></section>
-<section id="q9"><h2>集計を見る</h2><p>「集計」で、四麻か三麻、人、期間を選びます。</p><dl><dt>平均着順</dt><dd>着順の平均です。小さいほど良い成績です。</dd><dt>連対率</dt><dd>1着か2着だった割合です。</dd><dt>飛び率</dt><dd>0点未満で終わった割合です。</dd></dl></section>
+<section id="q9"><h2>集計を見る</h2><p>1人の成績は、「集計」で四麻か三麻、人、期間を選んで見ます。</p><p>全員をまとめて見るときは、「記録」の<b>全件集計</b>（全部の記録）か<b>合算集計</b>（選んだ日だけ）を押します。「点数」と「金額」を切り替えられ、その画像と動画も送れます。金額は点数とチップだけの合計で、場代と個人ごとの金額は入りません。</p><p>記録が増えたら、「絞り込み」で日付、名前、参加した人、四麻か三麻を選べます。</p><dl><dt>平均着順</dt><dd>着順の平均です。小さいほど良い成績です。</dd><dt>連対率</dt><dd>1着か2着だった割合です。</dd><dt>飛び率</dt><dd>0点未満で終わった割合です。</dd></dl></section>
 <section id="q10"><h2>気をつけること</h2><ul><li>次に集まったときは、新しいセットを作ってください。作らないと、前回の続きに入ります。</li><li>前に打った人は、「名前」で登録済みの人から選んでください。もう一度新しく登録すると、集計では別の人になります。</li><li>ルールをあとから変えると、そのセットの過去の半荘も計算し直されます。</li><li>人をまちがえても合計点は合ってしまいます。記録の前に、席の名前を確認してください。</li><li>記録は、この端末のブラウザだけに残ります。ブラウザのデータを消すとなくなるので、遊び終わったら「記録」の下にある「控えをLINEに送る」で、自分だけのトークに送ってください。消えたときは、そのリンクを押すと戻せます。</li><li>ほかの人の端末とは記録を共有しません。点数を入れる人を1人決めてください。</li></ul></section>
 <p class="note">図の名前と点数は例です。</p></div>
 <nav class="tabs" id="nav" hidden><button id="back" aria-label="セットの一覧へ戻る"><svg width="11" height="18" viewBox="0 0 11 18" aria-hidden="true"><path d="M9 2 2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>一覧</button><div role="tablist" aria-label="画面の切り替え"><button role="tab" id="b0" aria-controls="t0" aria-selected="false" tabindex="-1">名前</button><button role="tab" id="b1" aria-controls="t1" aria-selected="false" tabindex="-1">ルール</button><button role="tab" id="b2" aria-controls="t2" aria-selected="true">点数入力</button><button role="tab" id="b3" aria-controls="t3" aria-selected="false" tabindex="-1">半荘記録</button><button role="tab" id="b4" aria-controls="t4" aria-selected="false" tabindex="-1">報告用</button><button role="tab" id="b5" aria-controls="t5" aria-selected="false" tabindex="-1">精算</button></div></nav>
@@ -213,10 +228,10 @@ body::after{background:linear-gradient(165deg,#fff,#f1e7d0 55%,#fbf7ec)}
 <section id="cb"><h2>チップの枚数</h2><div class="ct" id="ct"></div><p class="cn" id="cn" role="status"></p><div class="ck" id="ck"></div><button class="btn cv" id="cv"></button></section>
 <section id="eb"><h2>個人ごとの金額（飲食など）</h2><div class="ct" id="et"></div><p class="cn" id="en" role="status"></p><div class="ck" id="ek"></div><button class="btn cv" id="ev"></button></section>
 <section id="fbx"><h2>1人ずつの場代</h2><div class="pr" id="fr"></div></section>
-<section><h2>収支</h2><p id="pw" hidden></p><div id="pt"></div></section><section id="px"><h2>LINEで送る</h2><div class="sd"><button class="btn go w" id="pimg">精算の画像を送る</button><button class="btn go" id="pgif">動画を送る</button><button class="btn go" id="prep">成績の画像を送る</button><a class="btn w" id="bl3" target="_blank" rel="noopener" hidden>記録のリンクを送る</a></div><p class="note" id="pn" hidden>レートなどを入れると、精算の画像を送れます。</p></section></div>
+<section><h2>収支</h2><p id="pw" hidden></p><div id="pt"></div></section><section id="px"><h2>LINEで送る</h2><div class="sd"><button class="btn go w" id="pimg">精算の画像を送る</button><button class="btn go" id="pgif">成績の動画を送る</button><button class="btn go" id="prep">成績の画像を送る</button><a class="btn go w" id="bl3" target="_blank" rel="noopener" hidden>記録のリンクを送る</a></div><p class="note" id="pn" hidden>レートなどを入れると、精算の画像を送れます。</p></section></div>
 <div class="page" id="t4" role="tabpanel" aria-labelledby="b4" hidden><h1 id="rep"></h1>
-<div class="row" id="send"><button class="btn go" id="img">LINEで画像を送る</button><button class="btn go" id="gif">LINEで動画を送る</button><a class="btn" id="line" target="_blank" rel="noopener">文章で送る</a><button class="btn" id="copy">文章をコピー</button></div>
-<label class="ck2" for="wl"><input type="checkbox" id="wl" checked>画像・動画のあとに、記録のリンクも送る</label><div id="sheet" hidden><p id="how"></p><div class="row"><a class="btn go" id="open" href="https://line.me/R/nv/chat" target="_blank" rel="noopener">LINEを開く</a><a class="btn go" id="bl2" target="_blank" rel="noopener" hidden>続けてリンクを送る</a><button class="btn" id="dl" hidden>もう一度保存</button><button class="btn" id="cl">閉じる</button></div><img id="png" alt="通算の推移の画像"></div>
+<div class="row" id="send"><button class="btn go" id="img">LINEで画像を送る</button><button class="btn go" id="gif">LINEで動画を送る</button><a class="btn go" id="bl4" target="_blank" rel="noopener" hidden>記録のリンクを送る</a></div>
+<div id="sheet" hidden><p id="how"></p><div class="row"><a class="btn go" id="open" href="https://line.me/R/nv/chat" target="_blank" rel="noopener">LINEを開く</a><a class="btn go" id="bl2" target="_blank" rel="noopener" hidden>続けてリンクを送る</a><button class="btn" id="dl" hidden>もう一度保存</button><button class="btn" id="cl">閉じる</button></div><img id="png" alt="通算の推移の画像"></div>
 <div class="seg" id="vw" role="group" aria-label="画像の向き"><button data-v="0">縦の画像</button><button data-v="1">横の画像</button></div>
 <div id="trend" hidden><canvas id="plot" tabindex="0" role="img"></canvas><button class="btn" id="mv">グラフを止める</button>
 <p class="note">グラフをタップすると、その半荘が終わった時点の画像で止まります。送る画像も同じ時点になります。もう一度動かすには「グラフを動かす」を押します。</p></div>
@@ -245,7 +260,7 @@ const r56=x=>{const a=Math.abs(x),m=a%10;return Math.sign(x)*(a-m+(m>5?10:0))};
 // 1半荘の成績。点数は100点単位、成績は0.1単位の整数で持つ
 // g={w:人の番号, s:点数, o:起家からの席順(人の番号), f:{飛んだ人:飛ばした人}} → {q:成績, r:着順, j:うち飛びの増減}
 const tied=s=>new Set(s).size<s.length;
-const calc=g=>{const s=g.s,[u,v]=RU.uma,U=RU.p===3?[v*10+OKA(),0,-v*10]:[v*10+OKA(),u*10,-u*10,-v*10],q=[],rk=[],j=s.map(()=>0);
+const calc=g=>{if(g.pre)return g.pre;const s=g.s,[u,v]=RU.uma,U=RU.p===3?[v*10+OKA(),0,-v*10]:[v*10+OKA(),u*10,-u*10,-v*10],q=[],rk=[],j=s.map(()=>0);
  const turn=RU.tie==='kami'&&g.o?g.w.map(m=>g.o.indexOf(m)):null;
  const o=idx(s.length).sort((a,b)=>s[b]-s[a]||(turn?turn[a]-turn[b]:a-b));
  for(let i=0;i<s.length;){let e=i+1;while(!turn&&e<s.length&&s[o[e]]===s[o[i]])e++;
@@ -293,10 +308,6 @@ let timer;
 const toast=(m,b,f)=>{clearTimeout(timer);const t=$('toast');t.children[0].textContent=m;t.children[1].textContent=b||'閉じる';
  t.children[1].onclick=()=>{t.hidden=true;f&&f()};t.hidden=false;timer=setTimeout(()=>t.hidden=true,f?6000:2500)};
 const day=a=>{const d=new Date(a);return isNaN(d)?'':d.getMonth()+1+'/'+d.getDate()};
-const report=()=>{const M=stats(S.games),n=S.games.length,O=order(M),top=M[O[0]].t,g=S.games[n-1],{q,r,j}=calc(g);
- return `麻雀 ${mine()?.name?mine().name+' ':''}途中経過（${n}半荘終了・${day(g.at)}）\n`+O.map(i=>`${place(M,i)}位 ${nm(i)} ${pt(M[i].t)}`+(M[i].t<top?`（首位と${((top-M[i].t)/10).toFixed(1)}差）`:'')).join('\n')+
- `\n\n着順の回数\n`+O.map(i=>`${nm(i)}：`+M[i].c.slice(0,RU.p).map((c,k)=>`${k+1}着${c}回`).join(' ')+`（計${M[i].n}）`).join('\n')+
- `\n\n直近の${n}半荘目\n`+idx(r.length).sort((a,b)=>r[a]-r[b]).map(i=>`${r[i]}着 ${nm(g.w[i])} ${raw(g.s[i])}点 ${pt(q[i])}`+(j[i]?`（飛び${pt(j[i])}）`:'')).join('\n')};
 const draw=()=>{
  if(!sid)return drawHome();
  const at=S.games.findIndex(g=>g.id===S.edit);if(at<0){S.edit=null;eseat=null}const no=at<0?S.games.length+1:at+1;
@@ -313,8 +324,8 @@ const draw=()=>{
  $('save').textContent=!col?state:busy?'保存中…':need.length?need.join('と')+'を選んでください':ok?(at<0?no+'半荘目を記録':'修正を保存'):full?`合計が${T0*100}点になっていません`:`${RU.p-1}人分入れると${RU.p}人目は自動計算`;
  $('cancel').hidden=at<0;$('move').hidden=!col||!old.length||sid!=='main';$('cap').textContent=label(mine());$('move').textContent='この端末に残っている'+old.length+'件を移す';
  const L=S.games.length,O=order(M),P=stats(S.games.slice(0,-1)),last=S.games[L-1],lp=L?calc(last).q:null;
- $('rep').textContent=L?`途中経過（${L}半荘終了）`:'途中経過';$('send').hidden=!L;if(L)$('line').href=lineURL();
- $('stand').innerHTML=L?'':'<p>記録ができると、ここから通算の画像と動画と文章を送れます。</p>';
+ $('rep').textContent=L?`途中経過（${L}半荘終了）`:'途中経過';$('send').hidden=!L;
+ $('stand').innerHTML=L?'':'<p>記録ができると、ここから通算の画像と動画を送れます。</p>';
  const C=O.slice().sort((a,b)=>a-b);
  $('hist').innerHTML=L?`<table style="min-width:${C.length>5?56+C.length*58:0}px"><thead><tr><th>編集</th>${C.map(i=>`<th style="box-shadow:inset 0 -3px ${hue(i)}">${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${S.games.map((g,k)=>{const{q,j}=calc(g);return `<tr><td><button class="btn" id="g${k}" data-g="${k}" aria-label="${k+1}半荘目を編集">${k+1}</button><small>${day(g.at)}</small></td>${C.map(m=>{const i=g.w.indexOf(m);return i<0?'<td><small>抜け番</small></td>':`<td><b ${cls(q[i])}>${pt(q[i])}</b><small>${raw(g.s[i])}</small>${j[i]?`<small>飛び${pt(j[i])}</small>`:''}</td>`}).join('')}</tr>`}).join('')}</tbody><tfoot><tr><td>通算</td>${C.map(i=>`<td><b ${cls(M[i].t)}>${pt(M[i].t)}</b></td>`).join('')}</tr></tfoot></table>`:`<p>${col?'まだ記録がありません。「点数入力」から1半荘目を記録してください。':state}</p>`;
  chart();drawPay();
@@ -324,6 +335,9 @@ const PAL=[['#1f63d8','#0b2f9e','#1f6fe8'],['#d42a2e','#8e0a12','#dc2b2b'],['#0a
 const tones=a=>{const u=new Set();return a.map((k,i)=>{let t=/^p\d+$/.test(k||'')?(+k.slice(1)-1)%8:i%8;for(let z=0;z<8&&u.size<8&&u.has(t);z++)t=(t+1)%8;u.add(t);return t})};
 let TN=[];
 const tone=i=>PAL[TN[i]??i%8],hue=i=>tone(i)[0],vars=t=>`--a:${t[1]};--b:${t[2]};--c:${t[0]}`;
+// AG: 全件集計・合算集計を開いているあいだだけ入る。{kind:'all'|'sum', p:種類, money:金額で見るか, sel:選んだセット, title}
+let AG=null,agv=0;
+const un=()=>AG?.money?'P':'pt',fv=v=>AG?.money?yen(v):pt(v),axis=v=>AG?.money?(Math.abs(v)>=1e4?(v<0?'−':'')+Math.abs(v)/1e4+'万':raw10(v)):raw10(v,1);
 let pick=null,pin=null,xs=[],sig='',face=0; // pin はタップで固定した半荘。マウスを乗せている間だけ pick が変わる
 const JP='"Noto Sans JP","Hiragino Sans","Noto Sans CJK JP",sans-serif',NUM='"Source Sans 3","Noto Sans JP","Noto Sans CJK JP",sans-serif';
 let WD=false,LW=540; // WD: 横向きの画像。LW: いま描いてある絵の幅
@@ -334,6 +348,7 @@ const trail=()=>{const line={};
   for(const m in line)if(line[m].at(-1).k<k+1)line[m].push({k:k+1,y:line[m].at(-1).y,d:null})});return line};
 // 実況コメント: k半荘目までの記録だけから2行つくる。同じ半荘なら誰が見ても同じ文になる
 const talk=k=>{
+ if(AG){const M=stats(S.games.slice(0,k)),O=order(M),a=M[O[0]].t;return[`首位は${nm(O[0])}、${fv(a)}${un()}`,O.length>1?`2位${nm(O[1])}と${raw10(a-M[O[1]].t)}${un()}差・${k}半荘`:`全${k}半荘`]}
  const gs=S.games.slice(0,k),g=gs[k-1],s=g.s,A=stats(gs),B=stats(gs.slice(0,-1)),O=order(A),P=order(B),d=v=>(v/10).toFixed(1);
  const hi=Math.max(...s),rr=calc(g).r,wins=g.w.filter((m,i)=>rr[i]===1),w=wins[0],solo=wins.length===1,second=s.slice().sort((a,b)=>b-a)[1];
  const run=(m,f)=>{let n=0;for(let i=k-1;i>=0;i--){const j=gs[i].w.indexOf(m);if(j<0)continue;if(!f(calc(gs[i]).r,j))break;n++}return n};
@@ -367,12 +382,12 @@ const talk=k=>{
 // T を渡すと、T 半荘目(小数)まで進んだ途中の絵になる
 const keep={},once=(k,s,f)=>{const q=keep[k];return q&&q.s===s?q.v:(keep[k]={s,v:f()}).v};
 const paint=(cv,scale,T=null)=>{
- const GS=T===null?'':JSON.stringify([S.games,RU,N,mine()?.name]);
+ const GS=T===null?'':AG?AG.v:JSON.stringify([S.games,RU,N,mine()?.name]);
  const G=S.games,L=G.length,sel=T!==null?Math.max(1,Math.ceil(T-1e-6)):pick===null?L:Math.max(1,Math.min(L,pick)),line=T===null?trail():once('line',GS,trail),ids=Object.keys(line).map(Number),n=ids.length;
  const fin=pick===null?L:Math.max(1,Math.min(L,pick)); // 動かすあいだも実況は最後の半荘のもの
- const now=ids.map(m=>({m,o:line[m].find(o=>o.k===sel&&o.k>line[m][0].k)})).filter(x=>x.o).sort((a,c)=>c.o.y-a.o.y||a.m-c.m);
+ const now=ids.map(m=>({m,o:sel>line[m][0].k?line[m][sel-line[m][0].k]:undefined})).filter(x=>x.o).sort((a,c)=>c.o.y-a.o.y||a.m-c.m);
  // 途中の点数は前後の半荘のあいだを取り、順位の行は入れ替わりながら滑らせる
- const k0=T===null?sel:Math.min(L,Math.floor(T+1e-6)),fr=T===null?0:Math.max(0,T-k0),val=(m,k)=>line[m].find(o=>o.k===k)?.y??0,rows=k=>ids.filter(m=>k>line[m][0].k).sort((a,c)=>val(c,k)-val(a,k)||a-c);
+ const k0=T===null?sel:Math.min(L,Math.floor(T+1e-6)),fr=T===null?0:Math.max(0,T-k0),val=(m,k)=>line[m][k-line[m][0].k]?.y??0,rows=k=>ids.filter(m=>k>line[m][0].k).sort((a,c)=>val(c,k)-val(a,k)||a-c);
  const slot=new Map(now.map((q,i)=>[q.m,i]));
  if(fr>0){const A=rows(Math.max(1,k0)),B=rows(k0+1);now.forEach(q=>{q.o={...q.o,y:val(q.m,k0)+(val(q.m,k0+1)-val(q.m,k0))*fr};const i=A.indexOf(q.m),j=B.indexOf(q.m);slot.set(q.m,i<0?j:i+(j-i)*fr*fr*(3-2*fr))});now.sort((a,c)=>c.o.y-a.o.y||a.m-c.m)}
  else if(T!==null&&k0<1)now.forEach(q=>q.o={...q.o,y:0});
@@ -389,7 +404,7 @@ const paint=(cv,scale,T=null)=>{
  };
  if(T===null)back(c);else{const bg=once('bg',[pw,phh,W,H].join(),()=>{const q=document.createElement('canvas');q.width=pw;q.height=phh;const x=q.getContext('2d');x.setTransform(scale,0,0,scale,0,0);back(x);return q});c.setTransform(1,0,0,1,0,0);c.drawImage(bg,0,0);c.setTransform(scale,0,0,scale,0,0)}
  // 日付
- const d0=new Date(G[0].at),d1=new Date(G[sel-1].at),dd=d=>(d.getMonth()+1)+'.'+d.getDate(),nmS=mine()?.name;
+ const d0=new Date(G[0].at),d1=new Date(G[sel-1].at),dd=d=>(d.getMonth()+1)+'.'+d.getDate(),nmS=AG?AG.title+(dd(d0)===dd(d1)?'':' '+dd(d0)+' –'):mine()?.name;
  txt(nmS||(dd(d0)===dd(d1)?String(d1.getFullYear()):d0.getFullYear()+'.'+dd(d0)+' –'),22,39,14,{c:SOFT,max:WD?300:128});txt(dd(d1),21,81,39,{n:1,w:300});
  // 実況(右上)
  const [say1,say2]=T===null?talk(sel):once('talk'+fin,GS,()=>talk(fin)),mx=WD?560:290;
@@ -400,27 +415,27 @@ const paint=(cv,scale,T=null)=>{
  shade(0,164,RW,.25,7);rect(grad(0,0,RW,0,...METAL),0,108,RW,56);rect('rgba(255,255,255,.9)',0,108,RW,1);rect('rgba(92,68,24,.25)',0,163,RW,1);txt('総合ランキング',20,145,25,{w:700});
  const nw0=txt(String(sel),RW-20,147,35,{n:1,w:300,a:'right'});txt('半荘数',RW-30-nw0,143,14,{a:'right'});
  // 順位表
- const cL=WD?372:356,tR=cL-8;txt('トータルポイント',tR-27,185,12,{a:'right',c:SOFT});txt('この半荘',cL,185,12,{c:SOFT});txt('ポイント差',RW-20,185,12,{a:'right',c:SOFT});
- now.forEach(({m,o},i)=>{const y=Y0+slot.get(m)*RH,h=RH-8,q=y+h/2,[k,a,b]=tone(m),pl=1+now.filter(q=>q.o.y>o.y).length,cnt=[0,0,0,0];
-  G.slice(0,sel).forEach(g=>{const j=g.w.indexOf(m);if(j>=0)cnt[calc(g).r[j]-1]++});
+ const cL=WD?372:356,tR=cL-8;txt(AG?.money?'合計の金額':'トータルポイント',tR-27,185,12,{a:'right',c:SOFT});txt('この半荘',cL,185,12,{c:SOFT});txt(AG?.money?'金額の差':'ポイント差',RW-20,185,12,{a:'right',c:SOFT});
+ const tally=()=>{const C={};G.slice(0,sel).forEach(g=>{const R=calc(g).r;g.w.forEach((m,j)=>(C[m]??=[0,0,0,0])[R[j]-1]++)});return C},CN=T===null?tally():once('cnt',GS+'|'+sel,tally);
+ now.forEach(({m,o},i)=>{const y=Y0+slot.get(m)*RH,h=RH-8,q=y+h/2,[k,a,b]=tone(m),pl=1+now.filter(q=>q.o.y>o.y).length,cnt=CN[m];
   shade(0,y+h,RW,.22);rect(grad(0,y,0,y+h,[0,'#fff'],[1,'#f8f1e0']),0,y,RW,h);rect(grad(0,0,228,0,[0,a],[.6,b],[1,b+'00']),0,y,228,h);
   const rw=txt(String(pl),14,q+12,36,{n:1,c:'#fff'});txt('位',17+rw,q+11,14,{w:500,c:'#fff'});txt(nm(m),76,q-1,25,{w:500,c:'#fff',max:128});txt('着順 '+cnt.slice(0,RU.p).join('-'),77,q+22,12,{c:'#fff',max:130});
-  txt(raw10(o.y),tR-20,q+12,36,{n:1,w:500,a:'right',max:112,c:o.y<0?'#b81d2b':'#241b0a'});txt('pt',tR-17,q+12,14,{n:1,c:SOFT});
-  if(o.d===null)txt('抜け番',cL,q+6,14,{c:SOFT});else{const u=o.d>=0;c.beginPath();c.moveTo(cL,q+(u?4:-4));c.lineTo(cL+7,q+(u?-3:3));c.lineTo(cL+14,q+(u?4:-4));c.strokeStyle=u?'#0a8a5f':'#c0202e';c.lineWidth=2.4;c.lineJoin='miter';c.stroke();txt(pt(o.d),cL+22,q+7,20,{n:1,max:66})}
-  if(i){const w=txt('pt',RW-20,q+7,14,{n:1,a:'right',c:SOFT});txt(((now[i-1].o.y-o.y)/10).toFixed(1),RW-24-w,q+7,21,{n:1,a:'right',max:64})}else txt('−',RW-22,q+7,21,{n:1,a:'right'})});
+  txt(raw10(o.y),tR-20,q+12,36,{n:1,w:500,a:'right',max:112,c:o.y<0?'#b81d2b':'#241b0a'});txt(un(),tR-17,q+12,14,{n:1,c:SOFT});
+  if(o.d===null)txt('抜け番',cL,q+6,14,{c:SOFT});else{const u=o.d>=0;c.beginPath();c.moveTo(cL,q+(u?4:-4));c.lineTo(cL+7,q+(u?-3:3));c.lineTo(cL+14,q+(u?4:-4));c.strokeStyle=u?'#0a8a5f':'#c0202e';c.lineWidth=2.4;c.lineJoin='miter';c.stroke();txt(fv(o.d),cL+22,q+7,20,{n:1,max:66})}
+  if(i){const w=txt(un(),RW-20,q+7,14,{n:1,a:'right',c:SOFT});txt(raw10(now[i-1].o.y-o.y),RW-24-w,q+7,21,{n:1,a:'right',max:64})}else txt('−',RW-22,q+7,21,{n:1,a:'right'})});
  // グラフ
- {const x=CX,y=CT-32,h=H-y-(WD?14:0);shade(x,y+h,CW,.22);rect(grad(0,y,0,y+h,[0,'#fff'],[1,'#f8f1e0']),x,y,CW,h)}txt('ポイント推移',CX+22,CT-12,14,{c:SOFT});
+ {const x=CX,y=CT-32,h=H-y-(WD?14:0);shade(x,y+h,CW,.22);rect(grad(0,y,0,y+h,[0,'#fff'],[1,'#f8f1e0']),x,y,CW,h)}txt(AG?.money?'金額の推移（場代・個人ごとの金額は抜き）':'ポイント推移',CX+22,CT-12,14,{c:SOFT});
  const l=CX+48,R=W-6-NW-22,t=CT+10,b=CT+CH-28,all=ids.flatMap(m=>line[m].map(o=>o.y)),lo=Math.min(0,...all),hi=Math.max(0,...all);
  const rough=(hi-lo||100)/5,mag=10**Math.floor(Math.log10(rough)),step=[1,2,5,10].map(x=>x*mag).find(x=>x>=rough);
  const y0=Math.floor(lo/step)*step,y1=Math.ceil(hi/step)*step||step,X=k=>l+k*(R-l)/L,Y=v=>t+(y1-v)*(b-t)/(y1-y0);
  xs=Array.from({length:L+1},(_,k)=>X(k));
  const gap=X(1)-X(0),each=Math.ceil(28/gap),rad=gap<16?1.8:3;
- for(let v=y0;v<=y1+step/2;v+=step){const z=Math.abs(v)<step/2;line2(l,Y(v),R,Y(v),z?'rgba(20,23,27,.55)':'rgba(20,23,27,.13)');txt(z?'0':raw10(v,1),l-8,Y(v)+5,15,{n:1,a:'right',c:SOFT,max:40})}
+ for(let v=y0;v<=y1+step/2;v+=step){const z=Math.abs(v)<step/2;line2(l,Y(v),R,Y(v),z?'rgba(20,23,27,.55)':'rgba(20,23,27,.13)');txt(z?'0':axis(v),l-8,Y(v)+5,15,{n:1,a:'right',c:SOFT,max:40})}
  for(let k=1;k<=L;k++)if(k===L||(k%each===0&&L-k>=each)||k===sel&&L-k>=each)txt(String(k),X(k),b+22,15,{n:1,a:'center',c:k===sel?'#241b0a':SOFT});
  const cw=Math.min(18,Math.max(6,gap*.6));rect(grad(X(T??sel)-cw/2,0,X(T??sel)+cw/2,0,[0,'#dcc07c'],[.45,'#fbf5e2'],[1,'#dcc07c']),X(T??sel)-cw/2,t,cw,b-t);
  c.lineJoin='round';c.lineCap='round';
- const stroke=(m,a)=>{if(a.length<2)return;c.setLineDash(m>7?[9,7]:[]);c.beginPath();a.forEach((o,i)=>i?c.lineTo(X(o.k),Y(o.y)):c.moveTo(X(o.k),Y(o.y)));c.strokeStyle=hue(m);{const g=c.globalAlpha;c.save();c.translate(0,4);[[9,.05],[6,.09]].forEach(([w,a])=>{c.globalAlpha=g*a;c.lineWidth=w;c.stroke()});c.restore();c.strokeStyle=hue(m)}c.lineWidth=3.6;c.stroke();c.setLineDash([])};
- const dots=(m,a)=>a.forEach(o=>{if(o.d===null)return;c.beginPath();c.arc(X(o.k),Y(o.y),o.k===sel&&!fr||o.head?5:rad,0,7);c.fillStyle=hue(m);c.fill()});
+ const stroke=(m,a)=>{if(a.length<2)return;c.setLineDash(m>7?[9,7]:[]);c.beginPath();a.forEach((o,i)=>i?c.lineTo(X(o.k),Y(o.y)):c.moveTo(X(o.k),Y(o.y)));c.strokeStyle=hue(m);if(gap<5)c.strokeStyle=hue(m);else{const g=c.globalAlpha;c.save();c.translate(0,4);[[9,.05],[6,.09]].forEach(([w,a])=>{c.globalAlpha=g*a;c.lineWidth=w;c.stroke()});c.restore();c.strokeStyle=hue(m)}c.lineWidth=3.6;c.stroke();c.setLineDash([])};
+ const dots=(m,a)=>(gap<5?a.slice(-1):a).forEach(o=>{if(o.d===null)return;c.beginPath();c.arc(X(o.k),Y(o.y),o.k===sel&&!fr||o.head?5:rad,0,7);c.fillStyle=hue(m);c.fill()});
  // 選んだ半荘より後は薄く残す。首位の線を一番上に描く
  const Z=ids.slice().sort((p,q)=>(line[p].find(o=>o.k===sel)?.y??-1e9)-(line[q].find(o=>o.k===sel)?.y??-1e9));
  if(T===null&&sel<L){c.globalAlpha=.25;Z.forEach(m=>{const a=line[m].filter(o=>o.k>=sel);stroke(m,a);dots(m,a)});c.globalAlpha=1}
@@ -432,21 +447,21 @@ const paint=(cv,scale,T=null)=>{
  return {sel,now,say:say1+say2};
 };
 // 成績の表示(プラスの符号なし)。2つ目があれば小数なし
-const raw10=(v,z)=>(Math.round(v)<0?'−':'')+(Math.abs(Math.round(v))/10).toFixed(z?0:1);
+const raw10=(v,z)=>AG?.money?(Math.round(v)<0?'−':'')+Math.abs(Math.round(v)).toLocaleString('ja-JP'):(Math.round(v)<0?'−':'')+(Math.abs(Math.round(v))/10).toFixed(z?0:1);
 const chart=()=>{
  const L=S.games.length;$('trend').hidden=$('vw').hidden=!L;if(!L)return;
  const cv=$('plot'),q=$('t'+now0),W=cv.clientWidth||(sid&&q.clientWidth?q.clientWidth-2*parseFloat(getComputedStyle(q).paddingLeft):0);if(!W)return;
  const now2=JSON.stringify([S.games,N,RU,TN,WD,mine()?.name,pick,W,face,window.devicePixelRatio]);if(now2===sig)return;sig=now2;
  const {sel,now,say}=paint(cv,W/(WD?960:540)*Math.min(3,window.devicePixelRatio||1));
- cv.setAttribute('aria-label',`通算の推移。${sel}半荘目終了時：`+now.map(({m,o})=>nm(m)+' '+pt(o.y)).join('、')+'。実況：'+say+'。左右の矢印キーで半荘を選べます');
+ cv.setAttribute('aria-label',`通算の推移。${sel}半荘目終了時：`+now.map(({m,o})=>nm(m)+' '+fv(o.y)).join('、')+'。実況：'+say+'。左右の矢印キーで半荘を選べます');
 };
 // グラフを動かす: 結果をしばらく見せてから、1半荘目から描き直すのを繰り返す
-const HOLD=2800,span=E=>Math.max(260,Math.min(800,8000/E)),step1=u=>u;
+const HOLD=2800,span=E=>E>30?8000/E:Math.max(260,Math.min(800,8000/E)),step1=u=>u;
 const timeline=(ms,E)=>{const x=ms%(HOLD+E*span(E));if(x<HOLD)return E;const u=(x-HOLD)/span(E),k=Math.floor(u);return Math.min(E,k+step1(u-k))};
 let play=true,t00=0,lastT=-1;
 const moving=()=>play&&pin===null,showPlay=()=>{const s=moving()?'グラフを止める':'グラフを動かす';if($('mv').textContent!==s)$('mv').textContent=s};
 $('mv').onclick=()=>{const on=!moving();play=on;if(on){pick=pin=null;t00=performance.now()-HOLD}else{sig='';chart()}showPlay()};
-const frame=()=>{requestAnimationFrame(frame);if($('t4').hidden||!sid)return;const cv=$('plot'),W=cv.clientWidth;showPlay();if(!moving()||pick!==null||!W||!sid||$('t4').hidden||$('trend').hidden||!S.games.length||dg?.lock||busy2||making){t00||=performance.now();return}
+const frame=()=>{requestAnimationFrame(frame);if(!AG&&($('t4').hidden||!sid))return;const cv=$('plot'),W=cv.clientWidth;showPlay();if(!moving()||pick!==null||!W||$('trend').hidden||!S.games.length||dg?.lock||busy2||making){t00||=performance.now();return}
  const q=cv.getBoundingClientRect();if(innerHeight&&(q.bottom<0||q.top>innerHeight))return;
  const T=timeline(performance.now()-t00,S.games.length);if(T===lastT&&sig==='')return;lastT=T;sig='';paint(cv,W/(WD?960:540)*Math.min(2,window.devicePixelRatio||1),T)};requestAnimationFrame(()=>requestAnimationFrame(frame));
 // GIF をつくる。色は全体で255色、前のコマと同じところは透明にして軽くする
@@ -467,7 +482,7 @@ const lzw=(px,out)=>{let buf=0,nb=0,sz=9,next=258,blk=[];const HS=1<<14,key=new 
  put(cur);if(next<4096&&++next>(1<<sz)&&sz<12)sz++;put(257);if(nb)byte(buf&255);if(blk.length)out.push(Uint8Array.of(blk.length,...blk));out.push(Uint8Array.of(0))};
 // 動画(MP4)をつくる。端末のH.264エンコーダーを使い、入れ物は自前で組み立てる
 const FPS=30;
-const codec=async(width,height)=>{if(!window.VideoEncoder)return null;for(const c of['avc1.42E028','avc1.420028','avc1.4D0028','avc1.640028','avc1.42E01F']){const o={codec:c,width,height,bitrate:1e6,framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(o)).supported)return o}catch(e){}}return null};
+const codec=async(width,height)=>{if(!window.VideoEncoder)return null;for(const c of['avc1.42E028','avc1.420028','avc1.4D0028','avc1.640028','avc1.42E01F']){const o={codec:c,width,height,bitrate:Math.round(1e6*Math.max(1,width*height/86e4)),framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(o)).supported)return o}catch(e){}}return null};
 const mp4=(S1,desc,w,h)=>{const u4=(...a)=>a.flatMap(v=>[v>>>24&255,v>>>16&255,v>>>8&255,v&255]),u2=(...a)=>a.flatMap(v=>[v>>8&255,v&255]),str=s=>[...s].map(x=>x.charCodeAt(0));
  const box=(t,...a)=>{const d=a.flat();return[...u4(d.length+8),...str(t),...d]},full=(t,v,f,...a)=>box(t,[v,f>>16&255,f>>8&255,f&255],...a),n=S1.length,TS=FPS*600,dur=n*600,mat=u4(65536,0,0,0,65536,0,0,0,1073741824),z=k=>Array(k).fill(0);
  const ftyp=box('ftyp',str('isom'),u4(512),str('isomiso2avc1mp41')),keys=S1.flatMap((s,i)=>s.key?[i+1]:[]);
@@ -479,7 +494,7 @@ const mp4=(S1,desc,w,h)=>{const u4=(...a)=>a.flatMap(v=>[v>>>24&255,v>>>16&255,v
       full('stts',0,0,u4(1,n,600)),full('stss',0,0,u4(keys.length,...keys)),full('stsc',0,0,u4(1,1,n,1)),full('stsz',0,0,u4(0,n,...S1.map(s=>s.d.length))),full('stco',0,0,u4(1,off)))))));
  const len=moov(0).length,size=S1.reduce((a,s)=>a+s.d.length,0);
  return new Blob([Uint8Array.from([...ftyp,...moov(ftyp.length+len+8),...u4(size+8),...str('mdat')]),...S1.map(s=>s.d)],{type:'video/mp4'})};
-const makeMp4=async tell=>{const E=pick===null?S.games.length:Math.max(1,Math.min(S.games.length,pick)),cv=document.createElement('canvas'),scale=4/3;paint(cv,scale,E);
+const makeMp4=async tell=>{const E=pick===null?S.games.length:Math.max(1,Math.min(S.games.length,pick)),cv=document.createElement('canvas');let scale=4/3;paint(cv,scale,E);if(cv.height>2000){scale*=2000/cv.height;paint(cv,scale,E)}
  const w=cv.width&~1,h=cv.height&~1,cfg=await codec(w,h);if(!cfg)return null;
  const out=[];let desc=null,bad=null;const enc=new VideoEncoder({output:(c,m)=>{if(m?.decoderConfig?.description&&!desc){const q=m.decoderConfig.description;desc=q.buffer?new Uint8Array(q.buffer.slice(q.byteOffset,q.byteOffset+q.byteLength)):new Uint8Array(q.slice(0))}const d=new Uint8Array(c.byteLength);c.copyTo(d);out.push({d,key:c.type==='key'})},error:e=>bad=e});enc.configure(cfg);
  // 最初に結果を見せ(一覧の絵にもなる)、1半荘目から伸ばし、最後にもう一度結果で止める
@@ -490,7 +505,7 @@ const makeMp4=async tell=>{const E=pick===null?S.games.length:Math.max(1,Math.mi
  if(!bad)await enc.flush();if(bad||!desc||out.length!==seq.length)throw bad||Error('encode');enc.close();return mp4(out,desc,w,h)};
 const makeGif=async tell=>{const E=pick===null?S.games.length:Math.max(1,Math.min(S.games.length,pick)),n=Math.max(2,Math.min(8,Math.round(72/E))),scale=WD?1:4/3,cv=document.createElement('canvas');cv.getContext('2d',{willReadFrequently:true});
  // 先頭は結果のコマ。自動再生しない画面でも結果が見える
- const seq=[[E,HOLD/10]];for(let k=0;k<E;k++)for(let i=k?1:0;i<=n;i++){if(k===E-1&&i===n)break;seq.push([k+i/n,8])}
+ const seq=[[E,HOLD/10]];if(E>36)for(let i=0;i<72;i++)seq.push([E*i/72,8]);else for(let k=0;k<E;k++)for(let i=k?1:0;i<=n;i++){if(k===E-1&&i===n)break;seq.push([k+i/n,8])}
  const shot=T=>{paint(cv,scale,T);return cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data};
  const q=quant([shot(E),shot(Math.max(0,E/2-.5)),shot(Math.min(E,.5))]),W=cv.width,H=cv.height,w2=v=>[v&255,v>>8],out=[],pal=new Uint8Array(768);q.pal.forEach((p,i)=>pal.set(p,i*3));
  out.push(Uint8Array.of(71,73,70,56,57,97,...w2(W),...w2(H),0xf7,0,0),pal,Uint8Array.of(33,255,11,...[...'NETSCAPE2.0'].map(x=>x.charCodeAt(0)),3,1,0,0,0));
@@ -501,12 +516,11 @@ const makeGif=async tell=>{const E=pick===null?S.games.length:Math.max(1,Math.mi
   if(f%2===0){tell(Math.round((f+1)/seq.length*100));await new Promise(r=>setTimeout(r))}}
  out.push(Uint8Array.of(59));return new Blob(out,{type:'image/gif'})};
 // 画像の書き出し
-const lineURL=()=>'https://line.me/R/share?text='+encodeURIComponent(report()+(withLink()?'\n\n記録を見る\n'+linkS:''));
 let link='',say64='',linkS='',textS='';
 const ready=()=>{$('dl').textContent='もう一度保存';$('dl').className='btn';$('bl2').hidden=true;$('open').hidden=false};
 const after=sh=>{const w=withLink();$('bl2').hidden=!w;$('open').hidden=!!sh;setTimeout(()=>$('sheet').scrollIntoView({block:'center'}));return w?'続けて、記録のリンクも送れます。':''};
 let making=false,ext='png',blob=null,saver=null;
-const fonts=()=>Promise.race([Promise.all([`700 25px ${JP}`,`500 25px ${JP}`,`500 36px ${NUM}`,`400 14px ${JP}`,`400 36px ${NUM}`,`300 38px ${NUM}`].map(f=>document.fonts.load(f,'精算成績チップ場代飲食など収支単位は合計枚通総合ランキング半荘数トータルポイント差この着順位推移実況抜け番pt0123456789+−–.-'+N.join('')+(mine()?.name||'')+(S.games.length?talk(Math.min(S.games.length,pick??S.games.length)).join(''):'')))),new Promise(f=>setTimeout(f,4000))]).catch(()=>{});
+const fonts=()=>Promise.race([Promise.all([`700 25px ${JP}`,`500 25px ${JP}`,`500 36px ${NUM}`,`400 14px ${JP}`,`400 36px ${NUM}`,`300 38px ${NUM}`].map(f=>document.fonts.load(f,'首位全件集計合算金額の人ごと抜き万（）'+'精算成績チップ場代飲食など収支単位は合計枚通総合ランキング半荘数トータルポイント差この着順位推移実況抜け番pt0123456789+−–.-'+N.join('')+(mine()?.name||'')+(S.games.length?talk(Math.min(S.games.length,pick??S.games.length)).join(''):'')))),new Promise(f=>setTimeout(f,4000))]).catch(()=>{});
 const showWide=()=>document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===+WD));
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{WD=b.dataset.v==='1';try{localStorage.setItem('minna-mahjong-wide',WD?'1':'0')}catch(e){}showWide();$('sheet').hidden=true;chart()});
 showWide();
@@ -516,25 +530,23 @@ const save=async()=>{
  $('png').hidden=!!saver||ext==='mp4';if(!saver){if(ext==='mp4'){$('how').textContent='ここでは動画を保存できません。ブラウザで開いてお試しください。';return}$('how').textContent='下の画像を長押しして保存してください。そのあと'+HOW;return}
  try{const how=await saver.save({filename:fname+'.'+ext,data:blob});$('how').textContent=(ext==='mp4'?'動画を保存しました。'+HOW.replace('画像','動画'):'画像を保存しました。'+HOW)+'共有メニューからLINEに送った場合は、これで完了です。';if(how==='shared')$('how').textContent=(ext==='mp4'?'動画':'画像')+'を送りました。'+after(true);else $('how').textContent+=after();$('dl').textContent='もう一度保存';$('dl').className='btn'}
  catch(e){if(e?.code==='tap'){$('png').hidden=true;$('how').textContent=(ext==='png'?'画像':'動画')+'ができました。「送り先を選ぶ」を押して、LINEを選んでください。';$('dl').textContent='送り先を選ぶ';$('dl').className='btn go';return}$('png').hidden=ext==='mp4'||e?.code==='declined'||e?.code==='rate_limited';$('how').textContent=e?.code==='declined'?'まだ保存していません。もう一度送るには「もう一度保存」を押してください。':e?.code==='rate_limited'?'続けて保存できませんでした。少し待ってから「もう一度保存」を押してください。':'ここでは保存できませんでした。下の画像を長押しするか、ブラウザで開いてお試しください。'}};
-const SB=['img','gif','pimg','pgif','prep'];
+const SB=['img','gif','pimg','pgif','prep','aimg','agif'];
 // b: 押したボタン、kind: rep 成績の画像 / pay 精算の画像 / mov 動画
-const send=async(b,kind)=>{if(making)return;const was=b.textContent,on5=!$('t5').hidden,mov=kind==='mov',lab=mov?'動画':'画像';ready();making=true;SB.forEach(k=>$(k).disabled=true);b.textContent=lab+'を準備中…';
- (on5?$('px'):$('send')).after($('sheet'));$('sheet').hidden=true;if(on5)pick=pin=null;sig='';
- try{await fonts();fname=kind==='pay'?'mahjong_seisan':'mahjong_'+S.games.length+'hanchan';
+const send=async(b,kind)=>{if(making)return;const was=b.textContent,on5=!AG&&!$('t5').hidden,mov=kind==='mov',lab=mov?'動画':'画像';ready();making=true;SB.forEach(k=>$(k).disabled=true);b.textContent=lab+'を準備中…';
+ (b.closest('.sd')||$('send')).after($('sheet'));$('sheet').hidden=true;if(on5)pick=pin=null;sig='';
+ try{await fonts();fname=kind==='pay'?'mahjong_seisan':(AG?'mahjong_'+AG.kind+'_':'mahjong_')+S.games.length+'hanchan';
   if(mov){const say=p=>b.textContent=`動画を準備中… ${p}%`;let g=await makeMp4(say).catch(()=>null);ext=g?'mp4':'gif';g||=await makeGif(say);blob=g;if(!saver&&ext==='gif')$('png').src=await new Promise((f,x)=>{const q=new FileReader();q.onload=()=>f(q.result);q.onerror=x;q.readAsDataURL(g)})}
   else{ext='png';face++;const cv=document.createElement('canvas');kind==='pay'?paintPay(cv,2):paint(cv,2);blob=await new Promise((f,x)=>cv.toBlob(q=>q?f(q):x(),'image/png'));$('png').src=cv.toDataURL('image/png')}
   $('how').textContent=lab+'を保存します。確認が出たら許可してください。';$('png').hidden=true;$('sheet').hidden=false;$('sheet').scrollIntoView({block:'nearest'});await save();$('sheet').scrollIntoView({block:'nearest'})}
  catch(e){toast(lab+'をつくれませんでした。もう一度お試しください')}
- making=false;SB.forEach(k=>$(k).disabled=false);b.textContent=was;drawPay();chart()};
+ making=false;SB.forEach(k=>$(k).disabled=false);b.textContent=was;if(sid)drawPay();chart()};
 let fname='mahjong';
-[['img','rep'],['gif','mov'],['pimg','pay'],['pgif','mov'],['prep','rep']].forEach(([k,x])=>$(k).onclick=()=>send($(k),x));$('dl').onclick=save;
+[['img','rep'],['gif','mov'],['pimg','pay'],['pgif','mov'],['prep','rep'],['aimg','rep'],['agif','mov']].forEach(([k,x])=>$(k).onclick=()=>send($(k),x));$('dl').onclick=save;
 $('cl').onclick=()=>{$('sheet').hidden=true;$('png').removeAttribute('src')};
 const native={save:async({filename,data})=>{const f=new File([data],filename,{type:data.type});if(!/json$/.test(filename)&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return'shared'}catch(e){if(e.name==='AbortError')throw{code:'declined'};if(e.name==='NotAllowedError')throw{code:'tap'}}}
  const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
-const withLink=()=>$('wl').checked&&!!linkS;
-try{$('wl').checked=localStorage.getItem('minna-mahjong-link')!=='0'}catch(e){}
-$('wl').onchange=()=>{try{localStorage.setItem('minna-mahjong-link',$('wl').checked?'1':'0')}catch(e){}if(S.games.length)$('line').href=lineURL()};
-const setSaver=s=>{saver=s;$('dl').hidden=$('bs').hidden=$('gif').hidden=$('pgif').hidden=!s;$('img').style.gridColumn=s?'':'1/-1'};
+const withLink=()=>!AG&&!!linkS;
+const setSaver=s=>{saver=s;$('dl').hidden=$('bs').hidden=$('gif').hidden=$('pgif').hidden=$('agif').hidden=!s;$('img').style.gridColumn=s?'':'1/-1'};
 if(window.claude?.use){setSaver(null);window.claude.use('downloads').then(s=>setSaver(s||null),()=>{})}else setSaver(window.top===window?native:null);
 const near=e=>{const q=$('plot').getBoundingClientRect(),x=(e.clientX-q.left)*LW/q.width;let b=1;xs.forEach((v,k)=>{if(k&&Math.abs(v-x)<Math.abs(xs[b]-x))b=k});if(pick!==b){pick=b;chart()}};
 $('plot').onpointermove=e=>{if(e.pointerType==='mouse')near(e)};
@@ -572,8 +584,6 @@ let sure=0;
 $('reset').onclick=async()=>{const b=$('reset');if(Date.now()-sure>5000){sure=Date.now();b.textContent='もう一度押すと削除します';setTimeout(()=>{b.textContent='このセットを削除'},5000);return}
  sure=0;b.textContent='このセットを削除';const gs=S.games.slice(),c=mine(),id=sid,keep={name:c.name,at:c.at,names:c.N,ids:c.ids,rule:c.RU,order:c.seat,money:c.pay};
  if(await run(async()=>{for(const g of gs)await col.doc(g.id).delete();await sc.doc(id).delete()})){RAW=RAW.filter(x=>x.id!==id);remap();home(1);toast('セットを削除しました','元に戻す',()=>run(async()=>{await sc.doc(id).set(keep);for(const g of gs)await put(g.id,g)}))}};
-$('copy').onclick=async()=>{const t=report();
- try{await navigator.clipboard.writeText(t);toast('コピーしました')}catch(e){toast('この画面ではコピーできませんでした')}};
 addEventListener('keydown',e=>{if($('t2').hidden||$('set').hidden||e.ctrlKey||e.metaKey||e.target.closest?.('input,select'))return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫');else if(e.key==='-')press('±')});
 // 点数は席に残り、人だけが動く
 const POS=['手前','下家','対面','上家'];
@@ -659,14 +669,58 @@ const full=(a,y)=>{const d=new Date(a);return isNaN(d)?'':(y?d.getFullYear()+'/'
 const when=s=>{const g=gamesOf(s.id),a=g.length?g[0].at:s.at,b=g.length?g.at(-1).at:s.at,x=full(a,true),y=full(b,new Date(a).getFullYear()!==new Date(b).getFullYear());return x.endsWith(full(b,false))&&day(a)===day(b)?x:x+'〜'+y};
 const label=s=>s?(s.name?s.name+'　':'')+when(s):'';
 const late=s=>gamesOf(s.id).at(-1)?.at||s.at;
-const drawHome=()=>{if(top0===2)return;if(top0===0)return drawStats();const ok=gotG&&gotS;$('new4').disabled=$('new3').disabled=!ok||busy;const L=ok?list().sort((a,b)=>late(a)<late(b)?1:-1):[];
- $('hs').hidden=L.length>0;$('hs').textContent=ok?'まだセットがありません。上のボタンから始めてください。':state;
+const drawHome=()=>{if(top0===2)return;if(top0===0)return drawStats();const ok=gotG&&gotS;$('hl').hidden=!!AG;$('ag').hidden=!AG;$('ht').textContent=AG?AG.name:'麻雀の記録';if(AG)return drawAgg();$('new4').disabled=$('new3').disabled=!ok||busy;const A0=ok?list().sort((a,b)=>late(a)<late(b)?1:-1):[],L=A0.filter(hitFL);drawFL(A0,L);
+ $('hs').hidden=L.length>0;$('hs').textContent=ok&&A0.length?'この条件に合う記録はありません。':ok?'まだセットがありません。上のボタンから始めてください。':state;
  const keep=[N,RU,TN];
  $('cards').innerHTML=L.map(s=>{const g=gamesOf(s.id);N=s.N;RU=s.RU;TN=tones(s.ids);const M=stats(g),O=order(M);
   return `<article class="card" data-c1="${esc(s.id)}"><h2>${esc(s.name||when(s))}<span>${RU.p===3?'三麻':'四麻'} ${g.length}半荘</span></h2>${s.name?`<p class="note">${esc(when(s))}</p>`:''}`+
    (g.length?`<ol>${O.map(i=>`<li class="pt8" style="${vars(tone(i))}"><span>${place(M,i)}位</span><span>${esc(nm(i))}</span><b ${cls(M[i].t)}>${pt(M[i].t)}</b><small>${M[i].c.slice(0,RU.p).join('-')}</small></li>`).join('')}</ol>`:`<p>参加者：${esc(s.N.join('、'))}</p>`)+
    `<div class="go3">${[[2,'点数入力'],[3,'半荘記録'],[4,'報告用']].map(([k,t])=>`<button class="btn" data-o="${esc(s.id)}" data-k="${k}">${t}</button>`).join('')}</div></article>`}).join('')+(L.some(s=>gamesOf(s.id).length)?'<p class="note">右端は1着から順の回数です。表を押すと報告用の画面が開きます。</p>':'');
  [N,RU,TN]=keep};
+// ==== 絞り込み。FL は一覧の条件
+const FL0={a:'',b:'',t:'',p:0,who:''};let FL={...FL0};
+const whoOf=(s,i)=>s.ids[i]||'n:'+s.N[i],ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const spanOf=s=>{const g=gamesOf(s.id),f=x=>{const d=new Date(x);return isNaN(d)?'':ymd(d)};return[f(g[0]?.at||s.at),f(g.at(-1)?.at||s.at)]};
+const inDay=(s,a,b)=>{const[x,y]=spanOf(s);return(!a||y>=a)&&(!b||x<=b)};
+const flOn=()=>JSON.stringify(FL)!==JSON.stringify(FL0),low=x=>x.normalize('NFKC').toLowerCase();
+const hitFL=s=>inDay(s,FL.a,FL.b)&&(!FL.p||s.RU.p===FL.p)&&(!FL.t||low(s.name).includes(low(FL.t)))&&(!FL.who||s.N.some((n,i)=>whoOf(s,i)===FL.who));
+const thisSpan=k=>{const n=new Date(),y=n.getFullYear(),m=n.getMonth();return k==='m'?[ymd(new Date(y,m,1)),ymd(new Date(y,m+1,0))]:[y+'-01-01',y+'-12-31']};
+const drawFL=(A,L)=>{const on=flOn(),P=new Map();A.forEach(s=>s.N.forEach((n,i)=>P.set(whoOf(s,i),n)));$('tb').hidden=!A.length;if(!A.length)$('zp').hidden=true;
+ $('zi').hidden=!on;$('zi').firstChild.textContent=`${A.length}件のうち${L.length}件を表示しています。`;put1($('za'),FL.a);put1($('zb'),FL.b);put1($('zt'),FL.t);
+ const o='<option value="">だれでも</option>'+[...P].map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');if($('zw').dataset.h!==o){$('zw').innerHTML=o;$('zw').dataset.h=o}$('zw').value=FL.who;
+ document.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===FL.p))};
+const setFL=x=>{FL={...FL,...x};drawHome()};
+$('zo').onclick=()=>{const s=$('zp').hidden;$('zp').hidden=!s;$('zo').setAttribute('aria-expanded',s)};
+$('za').onchange=e=>setFL({a:e.target.value});$('zb').onchange=e=>setFL({b:e.target.value});$('zt').oninput=e=>setFL({t:e.target.value.trim()});$('zw').onchange=e=>setFL({who:e.target.value});
+$('zm').onclick=()=>{const[a,b]=thisSpan('m');setFL({a,b})};$('zy').onclick=()=>{const[a,b]=thisSpan('y');setFL({a,b})};$('zd').onclick=()=>setFL({a:'',b:''});$('zc').onclick=()=>{$('zt').value='';setFL(FL0)};
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>setFL({p:+b.dataset.z}));
+// ==== 全件集計と合算集計。セットごとの人の番号とルールの違いを吸収し、1つの通算にまとめる
+const inSet=(s,f)=>{const k=[S.games,N,RU,PAY];S.games=gamesOf(s.id);N=s.N;RU=s.RU;PAY=s.pay;try{return f()}finally{[S.games,N,RU,PAY]=k}};
+const book=()=>{const A0=list().filter(s=>gamesOf(s.id).length&&(!AG.p||s.RU.p===AG.p)&&(AG.kind==='all'||AG.sel.has(s.id))),A=AG.money?A0.filter(s=>s.pay.rate||s.pay.chip):A0,W=new Map(),P=[],G=[];let bare=0,paid=0;
+ const at=(k,n)=>{if(!W.has(k)){W.set(k,P.length);P.push({k,n:PPL.get(k)||n,g:0,r:0,t:0,m:0,net:0})}return W.get(k)};
+ A.forEach(s=>inSet(s,()=>{const R=settle(),goal=new Map(R.ids.map((i,k)=>[i,R.score[k]+R.chip[k]])),end=new Map(),sum={},put={};PAY.rate||PAY.chip?paid++:bare++;S.games.forEach((g,z)=>g.w.forEach(i=>end.set(i,z)));
+  R.ids.forEach((i,k)=>{const x=P[at(whoOf(s,i),s.N[i])];x.m+=R.score[k]+R.chip[k];x.net+=R.net[k]});
+  // 金額は、点数の分を半荘ごとに、チップの分をその人の最後の半荘に足す。端数はセットの精算と同じになる
+  S.games.forEach((g,z)=>{const c=calc(g),q=g.w.map((i,j)=>{sum[i]=(sum[i]||0)+c.q[j];const v=end.get(i)===z?goal.get(i):Math.round(sum[i]*PAY.rate/10),d=v-(put[i]||0);put[i]=v;return d}),w=g.w.map(i=>at(whoOf(s,i),s.N[i]));
+   w.forEach((m,j)=>{P[m].g++;P[m].r+=c.r[j];P[m].t+=c.q[j]});G.push({id:g.id,at:g.at,w,s:g.s,pre:{q:AG.money?q:c.q,r:c.r,j:c.j}})})}));
+ G.sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);return{A,P,G,bare:bare+A0.length-A.length,paid,some:A0.length>0}};
+const shut=()=>{AG=null;was=null;S.games=[];pick=pin=null;sig='';$('sheet').hidden=true;$('stand').before($('vw'),$('trend'))};
+const openAgg=kind=>{AG={kind,name:kind==='all'?'全件集計':'合算集計',p:0,money:false,sel:new Set(kind==='sum'&&flOn()?list().filter(s=>gamesOf(s.id).length&&hitFL(s)).map(s=>s.id):[]),a:'',b:''};pick=pin=null;sig='';t00=performance.now();$('ad').open=false;$('sheet').hidden=true;$('ac').append($('vw'),$('trend'));drawHome();scrollTo(0,0)};
+const drawAgg=()=>{const sum=AG.kind==='sum',all=list().filter(s=>gamesOf(s.id).length).sort((a,b)=>late(a)<late(b)?1:-1);$('as').hidden=!sum;
+ document.querySelectorAll('[data-ap]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ap===AG.p));document.querySelectorAll('[data-am]').forEach(b=>b.setAttribute('aria-pressed',!!+b.dataset.am===AG.money));
+ if(sum){$('ya').value=AG.a;$('yb').value=AG.b;const y=$('yl2').scrollTop;$('yl2').innerHTML=all.map(s=>`<label><input type="checkbox" data-y="${esc(s.id)}"${AG.sel.has(s.id)?' checked':''}><span>${esc(label(s))}</span><small>${s.RU.p===3?'三麻':'四麻'} ${gamesOf(s.id).length}半荘</small></label>`).join('');$('yl2').scrollTop=y}
+ const B=book(),{P,G}=B;N=P.map(x=>x.n);TN=tones(P.map(x=>x.k));RU={...RU0,p:B.A.length&&B.A.every(s=>s.RU.p===3)?3:4};S.games=G;AG.title=AG.name;AG.v='a'+(++agv);
+ const no=!G.length;$('ax').hidden=no;$('ae').hidden=false;
+ $('ae').textContent=!B.some?(sum&&!AG.sel.size?'上から日を選ぶと、ここに合算した結果が出ます。':'この条件の記録はありません。'):no?'「精算」でレートかチップを入れたセットがないため、金額は出せません。':`${B.A.length}セット、${G.length}半荘の集計です。`;if(no)return;
+ const O=P.map((x,i)=>i).sort((a,b)=>AG.money?P[b].m-P[a].m:P[b].t-P[a].t),Y=v=>`<span ${cls(v)}>${yen(v)}</span>`,pay=B.paid>0;
+ $('at').innerHTML=`<table class="at"><thead><tr><th>名前</th><th>半荘</th><th>平均着順</th><th>通算</th>${pay?'<th>点数・チップ</th><th>収支</th>':''}</tr></thead><tbody>${O.map(i=>{const x=P[i];return `<tr><td style="--c:${hue(i)}">${esc(x.n)}</td><td>${x.g}</td><td>${x.g?(x.r/x.g).toFixed(2):'−'}</td><td><span ${cls(x.t)}>${pt(x.t)}</span></td>${pay?`<td>${Y(x.m)}</td><td>${Y(x.net)}</td>`:''}</tr>`}).join('')}</tbody></table>`;
+ $('an').textContent=(pay?'「点数・チップ」は場代と個人ごとの金額を引く前、「収支」は引いたあとの金額です。':'')+(pay&&B.bare?`レートもチップも入っていない${B.bare}セットは、${AG.money?'この集計に入れていません。':'金額を0Pとしています。'}`:'');if($('ad').open)drawAll();chart()};
+const drawAll=()=>{const O=N.map((n,i)=>i);$('aw').innerHTML=`<table class="at" style="min-width:${52+O.length*68}px"><thead><tr><th></th>${O.map(i=>`<th style="box-shadow:inset 0 -3px ${hue(i)}">${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${S.games.map((g,k)=>`<tr><td style="border-left:0;padding-left:0">${k+1}<small>${esc(day(g.at))}</small></td>${O.map(m=>{const j=g.w.indexOf(m);return j<0?'<td>−</td>':`<td><span ${cls(g.pre.q[j])}>${fv(g.pre.q[j])}</span>${g.s[j]<0?'<small class="tb">トビ</small>':''}</td>`}).join('')}</tr>`).join('')}</tbody></table>`};
+const setAG=x=>{Object.assign(AG,x);pick=pin=null;t00=performance.now();$('sheet').hidden=true;drawAgg()},byDay=(a,b)=>setAG({a,b,sel:new Set(a||b?list().filter(s=>gamesOf(s.id).length&&inDay(s,a,b)).map(s=>s.id):[])});
+$('oa').onclick=()=>openAgg('all');$('os').onclick=()=>openAgg('sum');$('ab').onclick=()=>home(1);$('ad').ontoggle=()=>{if(AG&&$('ad').open)drawAll()};
+document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>setAG({p:+b.dataset.ap}));document.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>setAG({money:b.dataset.am==='1'}));
+$('ya').onchange=e=>byDay(e.target.value,AG.b);$('yb').onchange=e=>byDay(AG.a,e.target.value);$('ym').onclick=()=>byDay(...thisSpan('m'));$('yy').onclick=()=>byDay(...thisSpan('y'));$('yn').onclick=()=>byDay('','');
+$('yl2').onchange=e=>{const k=e.target.dataset.y,s=new Set(AG.sel);e.target.checked?s.add(k):s.delete(k);setAG({sel:s,a:'',b:''})};
 // いま開いているセットの内容を画面に反映する
 const sync=()=>{if(sid){const s=mine();if(s)TN=tones(s.ids);if(!s){if(gotG&&gotS){home(1);toast('このセットは削除されました')}return}
   N=s.N.slice();if(!pend)seat=s.seat.slice();if(!rpend)RU=s.RU;if(!ppend)PAY=s.pay;S.games=gamesOf(sid);if(document.activeElement!==$('sn'))$('sn').value=s.name;showSeat();showRule()}draw()};
@@ -676,9 +730,9 @@ const go2=()=>{home(1);$('bk').scrollIntoView()};
 const HV=['stats','home','guide'],HH=['#stats','#list','#guide'];
 // from: 使い方を開く前にいたセットと画面。使い方から元の続きに戻るために覚えておく
 let from=null,now0=2;
-const home=k=>{if(k===2&&sid)from={id:sid,k:now0};else if(k!==2)from=null;$('gb').hidden=!from;if(HV[k])top0=k;sid=null;$('nav').hidden=$('set').hidden=true;
+const home=k=>{if(AG)shut();if(k===2&&sid)from={id:sid,k:now0};else if(k!==2)from=null;$('gb').hidden=!from;if(HV[k])top0=k;sid=null;$('nav').hidden=$('set').hidden=true;
  HV.forEach((v,i)=>{$(v).hidden=i!==top0;$('h'+i).setAttribute('aria-selected',i===top0);$('h'+i).tabIndex=i===top0?0:-1});mark(HH[top0]);draw();scrollTo(0,0)};
-const go=(id,k)=>{sid=id;setTimeout(()=>relink2());if(was!==id){S.games=gamesOf(id);const s=mine();if(s){N=s.N.slice();seat=s.seat.slice();RU=s.RU;PAY=s.pay}clear();say('');$('sheet').hidden=true;was=id}
+const go=(id,k)=>{if(AG)shut();sid=id;setTimeout(()=>relink2());if(was!==id){S.games=gamesOf(id);const s=mine();if(s){N=s.N.slice();seat=s.seat.slice();RU=s.RU;PAY=s.pay}clear();say('');$('sheet').hidden=true;was=id}
  HV.forEach((v,i)=>{$(v).hidden=true;$('h'+i).setAttribute('aria-selected',i===1);$('h'+i).tabIndex=i===1?0:-1});from=null;$('nav').hidden=$('set').hidden=false;sync();if(sid){tab(k);mark('#s-'+id)}};
 // 横に払うと隣のタブへ。横に動かせる表、入力欄、画面の端(スマホの戻る操作)から始めたときは何もしない
 let swiped=0,dg=null,busy2=false;
@@ -860,9 +914,9 @@ const note=()=>{const n=count(mem);let c=null;try{c=JSON.parse(localStorage.getI
 const relink=async()=>{const m=mem;linkOf=m;if(!count(m)){link='';return note()}const s=await token(m).catch(()=>'');if(linkOf!==m)return;link=s?HOME+'?openExternalBrowser=1#b='+s:'';if(link.length>LONG)link='';
  const G=Object.keys(m).filter(k=>k.startsWith('games/')).map(k=>m[k].at).sort();if(link)$('bl').href='https://line.me/R/share?text='+encodeURIComponent(say64=`麻雀スコアの控え（${day(G.at(-1))}・${G.length}半荘）\nなくしたり機種変更したりしたら、押すと記録を戻せます。\n${link}`);note()};
 subs.push(()=>{relink();relink2()});relink();
-const relink2=async()=>{const m=mem,id=sid,G=Object.keys(m).filter(k=>k.startsWith('games/')&&(m[k].k||'main')===id);linkS=textS='';$('bl3').hidden=true;if(!id||!m['sets/'+id]||!G.length)return;
+const relink2=async()=>{const m=mem,id=sid,G=Object.keys(m).filter(k=>k.startsWith('games/')&&(m[k].k||'main')===id);linkS=textS='';$('bl3').hidden=$('bl4').hidden=true;if(!id||!m['sets/'+id]||!G.length)return;
  const{money,...x}=m['sets/'+id],a={['sets/'+id]:x};(x.ids||[]).forEach(p=>{if(p&&m['people/'+p])a['people/'+p]=m['people/'+p]});G.forEach(k=>a[k]=m[k]);const t=await token(a,2).catch(()=>'');if(mem!==m||sid!==id||!t)return;const u=HOME+'?openExternalBrowser=1#b='+t;if(u.length>LONG)return;
- linkS=u;textS=`麻雀の記録（${day(G.map(k=>m[k].at).sort().at(-1))}・${G.length}半荘）\n押すと、自分のスマホでも成績を見られます。\n${u}`;$('bl2').href=$('bl3').href='https://line.me/R/share?text='+encodeURIComponent(textS);$('bl3').hidden=false;if(S.games.length)$('line').href=lineURL()};
+ linkS=u;textS=`麻雀の記録（${day(G.map(k=>m[k].at).sort().at(-1))}・${G.length}半荘）\n押すと、自分のスマホでも成績を見られます。\n${u}`;$('bl2').href=$('bl3').href=$('bl4').href='https://line.me/R/share?text='+encodeURIComponent(textS);$('bl3').hidden=$('bl4').hidden=false};
 // 受け取ったセットを、いまの記録に加える。同じ名前の人は同じ人として扱い、同じセットなら入れ替える
 const merge=m=>{const o={...mem},P={};let n=Math.max(0,...Object.keys(o).filter(k=>k.startsWith('people/p')).map(k=>+k.slice(8)));
  Object.keys(m).filter(k=>k.startsWith('people/')).forEach(k=>{const e=Object.keys(o).find(j=>j.startsWith('people/')&&o[j].name===m[k].name&&!Object.values(P).includes(j.slice(7)));if(e)P[k.slice(7)]=e.slice(7);else{const j='p'+ ++n;P[k.slice(7)]=j;o['people/'+j]=m[k]}});
