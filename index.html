@@ -175,7 +175,7 @@ body::after{background:linear-gradient(165deg,#fff,#f1e7d0 55%,#fbf7ec)}
 <div class="fl" id="fd" hidden><label for="fa">開始日<input class="btn" type="date" id="fa"></label><label for="fb">終了日<input class="btn" type="date" id="fb"></label></div>
 <p id="sm">読み込み中です…</p><div id="sb" hidden><div id="big"></div><div id="cs"></div><dl id="ts"></dl>
 <h2>通算の推移</h2><div><svg id="ln" height="210" tabindex="0" role="img" aria-label="通算の推移。左右の矢印キーで半荘を選べます"></svg></div><p class="note" id="lt" aria-live="polite"></p>
-<p class="note">セットをまたいで、登録した人ごとにまとめています。連対率は2着以内の割合です。点線はセットの区切りです（20を超えると消えます）。最高得点と最低得点は、持ち点を記録した半荘だけで出しています。成績は各セットのルールで計算します。</p></div></div>
+<p class="note">セットをまたいで、登録した人ごとにまとめています。連対率は2着以内の割合です。点線はセットの区切りです（20を超えると消えます）。最高得点と最低得点には、持ち点が分からない半荘を入れていません。成績は各セットのルールで計算します。</p></div></div>
 <div class="page" id="guide" role="tabpanel" aria-labelledby="h2" hidden><h1>使い方</h1><button class="btn" id="gb" hidden>さっきの画面に戻る</button><p>麻雀の点数を入れるだけで、成績、順位、LINE用の画像まで自動で作れます。</p>
 <div class="toc" aria-label="目次"><button class="btn" data-g2="0">全体のしくみ</button><button class="btn" data-g2="1">はじめる</button><button class="btn" data-g2="2">点数を入れる</button><button class="btn" data-g2="4">席替えと抜け番</button><button class="btn" data-g2="5">成績の計算</button><button class="btn" data-g2="6">同点と飛び</button><button class="btn" data-g2="7">まちがえたとき</button><button class="btn" data-g2="8">LINEで報告する</button><button class="btn" data-g2="11">精算する</button><button class="btn" data-g2="9">集計を見る</button><button class="btn" data-g2="10">気をつけること</button></div>
 <section id="q0"><h2>全体のしくみ</h2><svg class="fig" viewBox="0 0 360 232" role="img" aria-label="セットの中に名前、ルール、半荘の記録が入り、全部のセットを合わせたものが集計になる図"><rect x="6" y="8" width="166" height="142" rx="12" fill="var(--key)" stroke="var(--act)" stroke-width="2"/><text x="89" y="31" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="800">お盆のセット</text><rect x="18" y="42" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="89.0" y="61.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">名前</text><rect x="18" y="76" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="89.0" y="95.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">ルール</text><rect x="18" y="110" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="89.0" y="129.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">半荘の記録</text><rect x="188" y="8" width="166" height="142" rx="12" fill="var(--key)" stroke="var(--act)" stroke-width="2"/><text x="271" y="31" font-size="15" fill="var(--ink)" text-anchor="middle" font-weight="800">年末のセット</text><rect x="200" y="42" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="271.0" y="61.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">名前</text><rect x="200" y="76" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="271.0" y="95.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">ルール</text><rect x="200" y="110" width="142" height="28" rx="9" fill="var(--key)" stroke="var(--line)" stroke-width="1.5"/><text x="271.0" y="129.0" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="800">半荘の記録</text><path d="M89 154L140 182M135.2 174.4L140 182L131.0 182.0" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M271 154L220 182M229.0 182.0L220 182L224.8 174.4" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="90" y="186" width="180" height="38" rx="9" fill="var(--act)" stroke="var(--act)" stroke-width="1.5"/><text x="180" y="211" font-size="15" fill="#241b0a" text-anchor="middle" font-weight="800">集計（人ごとの通算）</text></svg><p>集まりごとに<b>セット</b>を1つ作ります。名前、ルール、記録はセットごとに分かれ、「集計」では全部のセットをまとめて人ごとの成績を見られます。</p></section>
@@ -260,7 +260,9 @@ const r56=x=>{const a=Math.abs(x),m=a%10;return Math.sign(x)*(a-m+(m>5?10:0))};
 // 1半荘の成績。点数は100点単位、成績は0.1単位の整数で持つ
 // g={w:人の番号, s:点数, o:起家からの席順(人の番号), f:{飛んだ人:飛ばした人}} → {q:成績, r:着順, j:うち飛びの増減}
 const tied=s=>new Set(s).size<s.length;
-// g.z があるのは、よそのアプリから取り込んだ「成績だけの半荘」。持ち点は分からないので、g.s には成績が入り、g.z は飛んだ人の番号
+// g.z があるのは、よそのアプリから取り込んだ「成績だけの半荘」。g.s には成績が入り、g.z は飛んだ人の番号。
+// g.p は成績から逆算した持ち点(ないこともある)、g.u は飛び賞の受け取り方で変わるため「約」を付ける人の番号
+const rawz=(g,i)=>g.p?(g.u.includes(g.w[i])?'約':'')+raw(g.p[i]):'';
 const rank=q=>q.map(x=>1+q.filter(y=>y>x).length),bust=(g,i)=>g.z?g.z.includes(g.w[i]):g.s[i]<0;
 const calc=g=>{if(g.pre)return g.pre;if(g.z)return{q:g.s,r:rank(g.s),j:g.s.map(()=>0)};const s=g.s,[u,v]=RU.uma,U=RU.p===3?[v*10+OKA(),0,-v*10]:[v*10+OKA(),u*10,-u*10,-v*10],q=[],rk=[],j=s.map(()=>0);
  const turn=RU.tie==='kami'&&g.o?g.w.map(m=>g.o.indexOf(m)):null;
@@ -290,7 +292,7 @@ let PPL=new Map(),RAW=[],gotP=false,pc=null;
 let ALL=[],SETS=[],sid=null,gotG=false,gotS=false;
 const cur=()=>eseat||seat;
 const four=o=>Array.isArray(o)&&(o.length===3||o.length===4)&&new Set(o).size===o.length&&o.every(i=>Number.isInteger(i)&&i>=0&&i<50);
-const put=(id,g)=>col.doc(id).set({k:g.k||sid,w:g.w,...(g.z?{q:g.s,b:g.z}:{p:g.s.map(x=>x*100)}),at:g.at,...(g.o?{o:g.o}:{}),...(g.f&&Object.keys(g.f).length?{f:g.f}:{})});
+const put=(id,g)=>col.doc(id).set({k:g.k||sid,w:g.w,...(g.z?{q:g.s,b:g.z,...(g.p?{p:g.p.map(x=>x*100),u:g.u}:{})}:{p:g.s.map(x=>x*100)}),at:g.at,...(g.o?{o:g.o}:{}),...(g.f&&Object.keys(g.f).length?{f:g.f}:{})});
 // 同点の端数の付き方が席順で変わらないよう、人の番号順にそろえる
 const byMan=(w,s)=>{const o=idx(w.length).sort((a,b)=>w[a]-w[b]);return[o.map(i=>w[i]),o.map(i=>s[i])]};
 // 入力中の点数を1半荘の形にする。first と bust は席の番号で持つ
@@ -329,7 +331,7 @@ const draw=()=>{
  $('rep').textContent=L?`途中経過（${L}半荘終了）`:'途中経過';$('send').hidden=!L;
  $('stand').innerHTML=L?'':'<p>記録ができると、ここから通算の画像と動画を送れます。</p>';
  const C=O.slice().sort((a,b)=>a-b);
- $('hist').innerHTML=L?`<table style="min-width:${C.length>5?56+C.length*58:0}px"><thead><tr><th>編集</th>${C.map(i=>`<th style="box-shadow:inset 0 -3px ${hue(i)}">${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${S.games.map((g,k)=>{const{q,j}=calc(g);return `<tr><td><button class="btn" id="g${k}" data-g="${k}" aria-label="${k+1}半荘目を編集">${k+1}</button><small>${day(g.at)}</small></td>${C.map(m=>{const i=g.w.indexOf(m);return i<0?'<td><small>抜け番</small></td>':`<td><b ${cls(q[i])}>${pt(q[i])}</b><small>${g.z?bust(g,i)?'トビ':'':raw(g.s[i])}</small>${j[i]?`<small>飛び${pt(j[i])}</small>`:''}</td>`}).join('')}</tr>`}).join('')}</tbody><tfoot><tr><td>通算</td>${C.map(i=>`<td><b ${cls(M[i].t)}>${pt(M[i].t)}</b></td>`).join('')}</tr></tfoot></table>`:`<p>${col?'まだ記録がありません。「点数入力」から1半荘目を記録してください。':state}</p>`;
+ $('hist').innerHTML=L?`<table style="min-width:${C.length>5?56+C.length*58:0}px"><thead><tr><th>編集</th>${C.map(i=>`<th style="box-shadow:inset 0 -3px ${hue(i)}">${esc(nm(i))}</th>`).join('')}</tr></thead><tbody>${S.games.map((g,k)=>{const{q,j}=calc(g);return `<tr><td><button class="btn" id="g${k}" data-g="${k}" aria-label="${k+1}半荘目を編集">${k+1}</button><small>${day(g.at)}</small></td>${C.map(m=>{const i=g.w.indexOf(m);return i<0?'<td><small>抜け番</small></td>':`<td><b ${cls(q[i])}>${pt(q[i])}</b><small>${g.z?rawz(g,i):raw(g.s[i])}</small>${g.z&&bust(g,i)?'<small>トビ</small>':''}${j[i]?`<small>飛び${pt(j[i])}</small>`:''}</td>`}).join('')}</tr>`}).join('')}</tbody><tfoot><tr><td>通算</td>${C.map(i=>`<td><b ${cls(M[i].t)}>${pt(M[i].t)}</b></td>`).join('')}</tr></tfoot></table>`:`<p>${col?'まだ記録がありません。「点数入力」から1半荘目を記録してください。':state}</p>`;
  chart();drawPay();
 };
 // 1人1色。名簿の番号で決め、同じセットで重なるときだけ空いている色へずらす。[線の色, 面の濃い側, 面の明るい側]
@@ -577,7 +579,7 @@ const del=async()=>{const k=S.games.findIndex(g=>g.id===S.edit);if(k<0)return to
  const g=S.games[k];if(await run(()=>col.doc(g.id).delete())){clear();draw();tab(3);toast(k+1+'半荘目を削除しました','元に戻す',()=>restore([g]))}};
 $('keys').onclick=e=>{const b=e.target.closest('button');b&&press(b.dataset.k)};
 $('lcd').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.sel=+b.dataset.s;draw();$('seat'+S.sel).focus({preventScroll:true})}};
-$('hist').onclick=e=>{const b=e.target.closest('[data-g]');if(b){const g=S.games[+b.dataset.g];if(g.z)return toast('取り込んだ半荘は、持ち点の記録がないため直せません','この半荘を削除',async()=>{if(await run(()=>col.doc(g.id).delete())){draw();toast('削除しました','元に戻す',()=>restore([g]))}});S.edit=g.id;eseat=g.o?g.o.slice():g.w.every(m=>seat.includes(m))?seat.slice():g.w.slice();S.first=g.o?0:null;S.bust={};if(g.f)eseat.forEach((m,i)=>{const k=eseat.indexOf(g.f[m]);if(k>=0)S.bust[i]=k});S.draft=eseat.map(m=>String(g.s[g.w.indexOf(m)]));S.sel=0;say('');showSeat();draw();tab(2)}};
+$('hist').onclick=e=>{const b=e.target.closest('[data-g]');if(b){const g=S.games[+b.dataset.g];if(g.z&&!g.p)return toast('この半荘は、持ち点が分からないため直せません','この半荘を削除',async()=>{if(await run(()=>col.doc(g.id).delete())){draw();toast('削除しました','元に戻す',()=>restore([g]))}});S.edit=g.id;eseat=g.o?g.o.slice():g.w.every(m=>seat.includes(m))?seat.slice():g.w.slice();S.first=g.o?0:null;S.bust={};if(g.f)eseat.forEach((m,i)=>{const k=eseat.indexOf(g.f[m]);if(k>=0)S.bust[i]=k});S.draft=eseat.map(m=>String((g.p||g.s)[g.w.indexOf(m)]));S.sel=0;say('');showSeat();draw();tab(2);if(g.z)toast('持ち点は成績から逆算した値です。保存すると、いまのルールで成績を計算し直します')}};
 $('save').onclick=async()=>{const n=cand(),g=S.games.find(g=>g.id===S.edit);
  if(await run(()=>put(g?g.id:newId(),{...n,k:sid,at:g?g.at:new Date().toISOString()}))){clear();say('');draw();tab(3);if(!g)$('hist').scrollIntoView({block:'end'});g?toast('修正しました'):toast('記録しました','控えをLINEに送る',()=>$('bl').hidden?go2():$('bl').click())}};
 $('move').onclick=async()=>{const t=Date.now();if(await run(async()=>{for(let i=0;i<old.length;i++)await put('old'+i+'-'+old[i].join('_'),{w:[0,1,2,3],s:old[i],at:new Date(t+i).toISOString()})})){old=[];try{localStorage.removeItem(KEY)}catch(e){}draw();toast('移しました')}};
@@ -777,7 +779,7 @@ const range=()=>{const n=new Date(),y=n.getFullYear(),m=n.getMonth(),D=(...a)=>n
  return{y:[D(y,0,1),D(y+1,0,1)],y1:[D(y-1,0,1),D(y,0,1)],m:[D(y,m,1),D(y,m+1,1)],m1:[D(y,m-1,1),D(y,m,1)],free:[a?D(...a):null,b?D(b[0],b[1],b[2]+1):null]}[F.span]||[null,null]};
 const gather=()=>{const[a,b]=range(),keep=[N,RU],R=new Map();
  list().filter(s=>s.RU.p===F.p).forEach(s=>{N=s.N;RU=s.RU;gamesOf(s.id).forEach(g=>{const t=new Date(g.at);if(a&&t<a||b&&t>=b||(a||b)&&isNaN(t))return;const c=calc(g);
-  g.w.forEach((m,i)=>{const k=s.ids[m]||'n:'+nm(m);if(!R.has(k))R.set(k,[]);R.get(k).push({at:g.at,set:s.id,q:c.q[i],r:c.r[i],s:g.z?null:g.s[i],b:bust(g,i)})})})});[N,RU]=keep;
+  g.w.forEach((m,i)=>{const k=s.ids[m]||'n:'+nm(m);if(!R.has(k))R.set(k,[]);R.get(k).push({at:g.at,set:s.id,q:c.q[i],r:c.r[i],s:g.z?g.p?g.p[i]:null:g.s[i],y:g.z?g.p?rawz(g,i)+'点 ':'':raw(g.s[i])+'点 ',b:bust(g,i)})})})});[N,RU]=keep;
  return[...R].map(([who,G])=>{G.sort((x,y)=>x.at<y.at?-1:x.at>y.at?1:0);const n=G.length,sum=f=>G.reduce((t,x)=>t+f(x),0),c=idx(F.p).map(k=>G.filter(x=>x.r===k+1).length);
   return{who,nm:PPL.get(who)||who.replace(/^n:/,''),G,n,c,t:sum(x=>x.q),avg:sum(x=>x.r)/n,bust:G.filter(x=>x.b).length,...(V=>V.length?{hi:Math.max(...V),lo:Math.min(...V)}:{hi:null,lo:null})(G.filter(x=>x.s!==null).map(x=>x.s))}}).sort((x,y)=>y.t-x.t)};
 const drawStats=()=>{const ok=gotG&&gotS,A=ok?gather():[],me=A.find(x=>x.who===F.who)||A.slice().sort((x,y)=>y.n-x.n)[0];
@@ -796,7 +798,7 @@ const line1=()=>{const v=$('ln'),W=v.clientWidth,n=run1.length;if(!W||!n)return;
  const cuts=run1.filter((x,i)=>i&&x.set!==run1[i-1].set).length<=20;run1.forEach((x,i)=>{if(cuts&&i&&x.set!==run1[i-1].set)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${t}" y2="${H-b}" stroke="var(--soft)" stroke-dasharray="3 4"/>`});
  for(let i=1;i<=n;i++)if(i===n||i%ev===0&&n-i>=ev)s+=`<text x="${X(i)}" y="${H-7}" text-anchor="middle">${i}</text>`;
  s+=`<polyline points="${Y0.map((q,i)=>X(i)+','+Y(q)).join(' ')}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(k)}" cy="${Y(Y0[k])}" r="6" fill="var(--c)" stroke="var(--bg)" stroke-width="2"/>`;
- v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.innerHTML=s;const g=run1[k-1];$('lt').textContent=`${k}半荘目（${full(g.at,true)}）　${g.r}着 ${g.s===null?g.b?'トビ ':'':raw(g.s)+'点 '}${pt(g.q)}　通算 ${pt(Y0[k])}`};
+ v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.innerHTML=s;const g=run1[k-1];$('lt').textContent=`${k}半荘目（${full(g.at,true)}）　${g.r}着 ${g.y}${g.b?'トビ ':''}${pt(g.q)}　通算 ${pt(Y0[k])}`};
 const setF=x=>{F={...F,...x};hit=null;try{localStorage.setItem('minna-mahjong-stats',JSON.stringify(F))}catch(e){}drawStats()};
 $('fs').innerHTML=SPAN.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>setF({p:+b.dataset.p}));
@@ -902,10 +904,10 @@ const sec=a=>Math.round((Date.parse(a)||0)/1000),iso=n=>new Date(n*1000).toISOSt
 const shrink=m=>{const K=c=>Object.keys(m).filter(k=>k.startsWith(c+'/')),S=K('sets').sort((a,b)=>m[a].at<m[b].at?-1:1).map(k=>k.slice(5));
  K('games').forEach(k=>{const x=m[k].k||'main';if(!S.includes(x))S.push(x)});
  return[1,K('people').map(k=>[+k.slice(8),m[k].name]),S.map(id=>{const x=m['sets/'+id]||{},I=x.ids||[],y=okPay(x.money);return[x.name||'',sec(x.at),I.map(k=>k?+k.slice(1):0),I.length&&I.every(Boolean)?0:x.names||N,x.rule||RU0,x.order||0,JSON.stringify(y)===JSON.stringify(okPay(PAY0))?0:y]}),
-  K('games').map(k=>m[k]).sort((a,b)=>a.at<b.at?-1:1).map(g=>g.q?[S.indexOf(g.k||'main'),g.w,g.q,sec(g.at),0,0,g.b||[]]:[S.indexOf(g.k||'main'),g.w||[0,1,2,3],g.p.map(v=>v/100),sec(g.at),g.o||0,g.f&&Object.keys(g.f).length?g.f:0])]};
+  K('games').map(k=>m[k]).sort((a,b)=>a.at<b.at?-1:1).map(g=>g.q?[S.indexOf(g.k||'main'),g.w,g.q,sec(g.at),0,g.f||0,g.b||[],...(g.p?[g.p.map(v=>v/100),g.u||[]]:[])]:[S.indexOf(g.k||'main'),g.w||[0,1,2,3],g.p.map(v=>v/100),sec(g.at),g.o||0,g.f&&Object.keys(g.f).length?g.f:0])]};
 const expand=a=>{if(!Array.isArray(a)||a[0]!==1&&a[0]!==2)throw 0;one=a[0]===2;const m={},P={},t=new Date().toISOString();a[1].forEach(([n,x])=>{if(!Number.isInteger(n)||n<1||typeof x!=='string'||!x)throw 0;P[n]=x.slice(0,8);m['people/p'+n]={name:P[n],at:t}});
  const id=a[2].map((x,i)=>'s'+i+'b'+x[1].toString(36));a[2].forEach(([name,at,I,n,rule,order,money],i)=>{m['sets/'+id[i]]={name:String(name).slice(0,20),at:iso(at),ids:I.map(k=>k?'p'+k:null),names:n?n.map(x=>String(x).slice(0,8)):I.map(k=>P[k]||'？'),rule,...(order?{order}:{}),...(money?{money}:{})}});
- a[3].forEach(([k,w,p,at,o,f,b],i)=>{if(!id[k]||!four(w)||!Array.isArray(p)||p.length!==w.length||!p.every(Number.isInteger))throw 0;m['games/b'+i+'-'+at.toString(36)]={k:id[k],w,...(Array.isArray(b)?{q:p,b}:{p:p.map(v=>v*100)}),at:iso(at),...(o?{o}:{}),...(f?{f}:{})}});return clean(m)};
+ a[3].forEach(([k,w,p,at,o,f,b,p2,u],i)=>{if(!id[k]||!four(w)||!Array.isArray(p)||p.length!==w.length||!p.every(Number.isInteger))throw 0;m['games/b'+i+'-'+at.toString(36)]={k:id[k],w,...(Array.isArray(b)?{q:p,b,...(Array.isArray(p2)&&p2.length===p.length&&p2.every(Number.isInteger)?{p:p2.map(v=>v*100),u:u||[]}:{})}:{p:p.map(v=>v*100)}),at:iso(at),...(o?{o}:{}),...(f?{f}:{})}});return clean(m)};
 const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
 const to64=b=>{let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const token=async(m,v=1)=>{const b=new TextEncoder().encode(JSON.stringify([v,...shrink(m).slice(1)]));try{return'd'+to64(await pipe(b,new CompressionStream('deflate-raw')))}catch(e){return'j'+to64(b)}};
@@ -952,7 +954,7 @@ draw();
  sx.onSnapshot(q=>{sc=sx;gotS=true;RAW=q.docs.map(d=>({id:d.id,x:d.data()}));remap();first()},()=>{state='読み込めませんでした。開き直してください';draw()});
  const c=db.collection('games'),slow=setTimeout(()=>{if(!col){state='読み込みに時間がかかっています…';draw()}},10000);
  c.onSnapshot(q=>{clearTimeout(slow);col=c;gotG=true;
-  ALL=q.docs.map(d=>{const x=d.data();return{id:d.id,k:typeof x.k==='string'&&x.k?x.k:'main',at:String(x.at||''),w:four(x.w)?x.w.slice():[0,1,2,3],...(Array.isArray(x.q)?{s:x.q.map(Number),z:Array.isArray(x.b)?x.b:[]}:{s:(Array.isArray(x.p)?x.p:[]).map(n=>Math.round(Number(n)/100))}),o:four(x.o)?x.o.slice():null,f:x.f&&typeof x.f==='object'?{...x.f}:{}}}).map(g=>g.o&&!g.o.every(m=>g.w.includes(m))?{...g,o:null}:g).filter(g=>g.s.length===g.w.length&&g.s.every(Number.isFinite)).sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);
+  ALL=q.docs.map(d=>{const x=d.data();return{id:d.id,k:typeof x.k==='string'&&x.k?x.k:'main',at:String(x.at||''),w:four(x.w)?x.w.slice():[0,1,2,3],...(Array.isArray(x.q)?{s:x.q.map(Number),z:Array.isArray(x.b)?x.b:[],...(Array.isArray(x.p)&&x.p.length===x.q.length&&x.p.every(Number.isFinite)?{p:x.p.map(n=>Math.round(n/100)),u:Array.isArray(x.u)?x.u:[]}:{})}:{s:(Array.isArray(x.p)?x.p:[]).map(n=>Math.round(Number(n)/100))}),o:four(x.o)?x.o.slice():null,f:x.f&&typeof x.f==='object'?{...x.f}:{}}}).map(g=>g.o&&!g.o.every(m=>g.w.includes(m))?{...g,o:null}:g).filter(g=>g.s.length===g.w.length&&g.s.every(Number.isFinite)).sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);
   first()},()=>{clearTimeout(slow);col=null;state='読み込めませんでした。開き直してください';draw()});
 })();
 }
