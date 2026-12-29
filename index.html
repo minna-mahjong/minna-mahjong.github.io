@@ -215,7 +215,7 @@ h2{letter-spacing:0;font-weight:700}.btn,.seg,#seats,#sheet,#rb,#ask,#dupe,#toas
 <section id="px"><h2>受け渡し</h2><ul id="pl"></ul><div class="row"><a class="btn go" id="pg" target="_blank" rel="noopener">精算をLINEで送る</a><button class="btn" id="pc">文章をコピー</button></div></section></div>
 <div class="page" id="t4" role="tabpanel" aria-labelledby="b4" hidden><h1 id="rep"></h1>
 <div class="row" id="send"><button class="btn go" id="img">LINEで画像を送る</button><button class="btn go" id="gif">LINEで動画を送る</button><a class="btn" id="line" target="_blank" rel="noopener">文章で送る</a><button class="btn" id="copy">文章をコピー</button></div>
-<label class="ck2" for="wl"><input type="checkbox" id="wl" checked>画像・動画に、このセットの記録のリンクも添える</label><div id="sheet" hidden><p id="how"></p><div class="row"><a class="btn go" id="open" href="https://line.me/R/nv/chat" target="_blank" rel="noopener">LINEを開く</a><a class="btn go" id="bl2" target="_blank" rel="noopener" hidden>記録のリンクを送る</a><button class="btn" id="dl" hidden>もう一度保存</button><button class="btn" id="cl">閉じる</button></div><img id="png" alt="通算の推移の画像"></div>
+<label class="ck2" for="wl"><input type="checkbox" id="wl" checked>画像・動画に、このセットの記録のリンクも添える</label><div id="sheet" hidden><p id="how"></p><div class="row"><a class="btn go" id="open" href="https://line.me/R/nv/chat" target="_blank" rel="noopener">LINEを開く</a><a class="btn go" id="bl2" target="_blank" rel="noopener" hidden>リンクだけ送る</a><button class="btn" id="dl" hidden>もう一度保存</button><button class="btn" id="cl">閉じる</button></div><img id="png" alt="通算の推移の画像"></div>
 <div class="seg" id="vw" role="group" aria-label="画像の向き"><button data-v="0">縦の画像</button><button data-v="1">横の画像</button></div>
 <div id="trend" hidden><canvas id="plot" tabindex="0" role="img"></canvas><button class="btn" id="mv">グラフを止める</button>
 <p class="note">グラフをタップすると、その半荘が終わった時点の画像で止まります。送る画像も同じ時点になります。もう一度動かすには「グラフを動かす」を押します。</p></div>
@@ -495,10 +495,9 @@ const makeGif=async tell=>{const E=pick===null?S.games.length:Math.max(1,Math.mi
   if(f%2===0){tell(Math.round((f+1)/seq.length*100));await new Promise(r=>setTimeout(r))}}
  out.push(Uint8Array.of(59));return new Blob(out,{type:'image/gif'})};
 // 画像の書き出し
-let link='',say64='',linkS='',textS='',copied=false;
-// 写真と文章を一緒に受け取れないアプリのために、リンクを先にコピーしておく
-const ready=()=>{copied=false;$('dl').textContent='もう一度保存';$('dl').className='btn';$('bl2').hidden=!withLink();if(withLink())navigator.clipboard?.writeText(textS).then(()=>copied=true,()=>{})};
-const after=()=>withLink()?'記録のリンクが一緒に届いていなければ、'+(copied?'トークに貼り付けるか（コピー済みです）、':'')+'「記録のリンクを送る」を押してください。':'';
+let link='',say64='',linkS='',textS='';
+const ready=()=>{$('dl').textContent='もう一度保存';$('dl').className='btn';$('bl2').hidden=!withLink()};
+const after=()=>withLink()?'記録のリンクが届いていないときは、「リンクだけ送る」を押してください。':'';
 let making=false,ext='png',blob=null,saver=null;
 const fonts=()=>Promise.race([Promise.all([`700 25px ${JP}`,`500 25px ${JP}`,`500 36px ${NUM}`,`600 34px ${NUM}`,`400 14px ${JP}`,`400 36px ${NUM}`,`300 38px ${NUM}`].map(f=>document.fonts.load(f,'総合ランキング半荘数トータルポイント差この着順位推移実況抜け番pt0123456789+−–.-'+N.join('')+(mine()?.name||'')+(S.games.length?talk(Math.min(S.games.length,pick??S.games.length)).join(''):'')))),new Promise(f=>setTimeout(f,4000))]).catch(()=>{});
 const showWide=()=>document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===+WD));
