@@ -1,0 +1,323 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#4A2412"><meta name="description" content="登録なしで使える、ナポレオンの点数アプリです。"><meta property="og:title" content="ナポレオン スコア表"><meta property="og:description" content="登録なしで使える、ナポレオンの点数アプリです。"><meta property="og:image" content="https://minna-mahjong.github.io/napoleon/icon.png"><meta property="og:url" content="https://minna-mahjong.github.io/napoleon/"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ナポレオン"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>ナポレオン スコア表</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--felt:#0E4D37;--deep:#08301F;--gold:#D9A441;--lite:#F0CF87;--red:#B3122D;--ink:#1C1C1C;--pale:#CFE6DA}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:#4A2412;color:#fff;font:500 16px/1.5 'Barlow Semi Condensed','Zen Kaku Gothic New','Hiragino Sans',sans-serif;overflow:hidden}
+#app{height:100%;max-width:760px;margin:0 auto;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+#view{height:100%;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:14px;border:2px solid var(--gold);background:radial-gradient(circle at 50% 34%,#1C7A56 0%,#0E4D37 58%,#08301F 100%)}
+#view>*{flex:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1{margin:0;font-size:23px;line-height:1.25;font-weight:900}
+h2{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--lite)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sub{font-size:13px;color:var(--pale)}
+.line{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--gold);color:var(--lite);font-size:15px;font-weight:700;white-space:nowrap}
+.paper{background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.dark{background:var(--deep);border:1px solid var(--gold);border-radius:12px;padding:12px 14px}
+#view>.sheet{flex:1 1 220px;min-height:190px;overflow:auto;padding:0 8px;overscroll-behavior:contain}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th,td{height:42px;padding:0 2px;text-align:center;border-bottom:1px solid #DAD7CF;background:#fff;white-space:nowrap}
+thead th{position:sticky;top:0;z-index:2;font-size:16px;font-weight:700;border-bottom:2px solid #B98A32;max-width:76px;overflow:hidden;text-overflow:ellipsis}
+tfoot th,tfoot td{position:sticky;bottom:0;z-index:2;height:50px;border:0;border-top:2px solid #B98A32;font-size:22px;font-weight:700}
+tbody th,tfoot th,thead th:first-child{position:sticky;left:0;z-index:1;text-align:left;font-size:13px;font-weight:700}
+thead th:first-child,tfoot th{z-index:3}
+tbody th button{min-height:42px;width:100%;text-align:left;font-weight:700;color:#444}
+td{min-width:47px;font-size:18px;font-weight:600}
+.n,.f{display:inline-block;min-width:42px;padding:2px 3px;border-radius:6px;line-height:1.35}
+.n{background:var(--felt);color:#fff}.f{border:2px solid var(--felt)}
+.r{color:var(--red)}.mute{color:#6A6A6A;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#E4F1EA;align-items:center}
+.key i{display:inline-block;width:18px;height:13px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--felt);border:1px solid #fff}
+.key i+i,.key .a i{background:#fff;border:2px solid var(--felt);outline:1px solid #fff}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:6px}
+.prop{font-size:14px;font-weight:700;color:var(--lite);display:flex;flex-direction:column;align-items:center;gap:4px}
+.prop svg{height:70px;width:100px}
+.chip{width:122px;height:122px;border-radius:50%;background:#E9B84E;border:10px dashed #fff;outline:3px solid #7A5310;box-shadow:0 8px 16px rgba(0,0,0,.45);color:#2A1B06;font-weight:900;font-size:19px;line-height:1.25;margin:4px auto}
+.chip small{display:block;font-size:14px}
+.chip:focus-visible{outline:4px solid #fff}
+.chip:disabled{background:#A9A594;box-shadow:none;cursor:default}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px}
+.cards.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c{min-height:58px;border-radius:8px;background:#fff;color:var(--ink);font-size:18px;font-weight:700;line-height:1.15;padding:4px;overflow-wrap:anywhere;box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.c[aria-pressed=true]{background:#F2C35B;box-shadow:0 0 0 3px #fff,0 9px 14px rgba(0,0,0,.45);transform:translateY(-3px)}
+.s4 .c{font-size:32px}.c.r{color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.st{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.st button{flex:none;width:44px;height:44px;border-radius:50%;border:4px dashed #fff;background:var(--red);color:#fff;font-size:22px;font-weight:700;line-height:1}
+.st b{font-size:24px;font-weight:700;text-align:center}
+.st.big b{background:#fff;color:var(--ink);border-radius:8px;width:58px;height:60px;display:grid;place-items:center;font:400 32px 'Abril Fatface',serif}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(50px,1fr));gap:8px 4px;text-align:center;margin-top:8px}
+.res b{display:block;font-size:24px;line-height:1.2}
+.res span{font-size:14px;color:var(--pale);overflow-wrap:anywhere}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.in{width:100%;min-height:46px;border:0;border-radius:8px;background:#fff;color:var(--ink);padding:0 12px;font-size:17px;font-weight:700}
+.sq{flex:none;width:46px;height:46px;border-radius:8px;border:1px solid var(--gold);color:var(--lite);font-size:20px;font-weight:700}
+.ck{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #2F6A52}
+.ck input{width:24px;height:24px;flex:none;accent-color:#E9B84E}
+.rule{padding:10px 0;border-bottom:1px solid #2F6A52}.rule:last-child,.ck:last-child{border:0}
+.rule .two{margin-top:4px}
+.rule .st>span{font-size:14px;color:var(--pale)}
+.item{display:block;width:100%;text-align:left;padding:12px 14px}
+.item b{font-size:18px}.item div{font-size:15px;color:#444}
+.shot{display:block;max-width:100%;max-height:54vh;margin:0 auto;border-radius:6px}
+.go{min-height:52px;border-radius:12px;background:#E9B84E;color:#2A1B06;font-size:18px;font-weight:900;width:100%}
+.go:disabled{background:#A9A594}
+#toast{position:fixed;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top,0px));max-width:480px;margin:auto;background:#fff;color:var(--ink);border-radius:10px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9}
+#toast button{color:#8E1B2E;font-weight:700;min-height:44px;padding:0 8px;white-space:nowrap}
+@media(max-height:720px){.chip{width:104px;height:104px;font-size:17px;border-width:8px}.prop svg{height:52px}#view{gap:10px}}
+</style></head><body>
+<div id="app"><main id="view"><h1>ナポレオン</h1><p>スコアを読み込んでいます…</p></main></div>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s),view=$('#view');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3);
+const copy=o=>JSON.parse(JSON.stringify(o));
+const num=v=>Number.isFinite(+v)?Math.round(+v*10)/10:0;
+const fmt=n=>(n=num(n),n>0?'+'+n:n<0?'−'+Math.abs(n):'0');
+const SU={s:['♠','スペード'],h:['♥','ハート'],d:['♦','ダイヤ'],c:['♣','クラブ']};
+const suit=k=>{const x=SU[k]||['',''];return `<span${k=='h'||k=='d'?' class="r"':''}>${x[0]}</span>`};
+const RULE={base:'bid',fixed:10,zero:true,adjMax:1,cards:20,all:false,over:false,win:{nap:2,adj:1,co:-1,solo:4},lose:{nap:-2,adj:-1,co:1,solo:-4}};
+const ruleOf=g=>{const r=g?.rules||{};return{...copy(RULE),...copy(r),win:{...RULE.win,...r.win},lose:{...RULE.lose,...r.lose}}};
+let S={view:'load',cur:null,d:null},games=[],store=null,shared=false,shot=null,downloads=null;
+
+/* ---------- 計算 ---------- */
+const isWin=(r,R)=>r.got>=r.bid&&!(R.all&&r.got>=R.cards&&r.bid<R.cards);
+function calc(r,R,seat){
+  const win=isWin(r,R),m=win?R.win:R.lose,adj=(r.adj||[]).filter(a=>a!==r.nap&&seat.includes(a));
+  let base=R.base=='bid'?r.bid:R.fixed;if(win&&R.over)base+=r.got-r.bid;
+  const p={};let sum=0;
+  for(const id of seat)if(id!==r.nap){p[id]=num(base*(adj.includes(id)?m.adj:m.co));sum+=p[id]}
+  p[r.nap]=num(R.zero?-sum:base*(adj.length?m.nap:m.solo));
+  return p;
+}
+const game=()=>games.find(g=>g.id===S.cur)||games[0]||null;
+const roundsOf=g=>Object.entries(g?.rounds||{}).filter(([,r])=>r&&!r.del).map(([id,r])=>({...r,id})).sort((a,b)=>a.t-b.t);
+const colsOf=g=>(g.players||[]).filter(p=>p.on!==false||roundsOf(g).some(r=>r.pts?.[p.id]!=null));
+const totals=(g,rs=roundsOf(g))=>Object.fromEntries(colsOf(g).map(p=>[p.id,num(rs.reduce((s,r)=>s+num(r.pts?.[p.id]),0))]));
+const day=t=>{const d=new Date(t);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`};
+
+/* ---------- 保存 ---------- */
+const merge=(a,b)=>{for(const k in b){const v=b[k];if(v&&typeof v=='object'&&!Array.isArray(v)){if(!a[k]||typeof a[k]!='object')a[k]={};merge(a[k],v)}else a[k]=v}return a};
+function localStore(){
+  let L=[];try{L=JSON.parse(localStorage.getItem('napoleon')||'[]')}catch{}
+  const put=()=>{L.sort((a,b)=>b.createdAt-a.createdAt);try{localStorage.setItem('napoleon',JSON.stringify(L))}catch{toast('このブラウザでは記録を残せません。閉じると消えます。')}got(copy(L))};
+  setTimeout(()=>got(copy(L)));
+  return{all:()=>copy(L),async set(id,d){L=L.filter(g=>g.id!==id);L.push({...copy(d),id});put()},async update(id,d){merge(L.find(g=>g.id===id),copy(d));put()}};
+}
+function got(list){games=list;if(['load','score','list'].includes(S.view)){if(S.view=='load')S.view='score';render()}}
+async function boot(st){
+  if(st&&st.view)S={...S,...st};
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  use('downloads').then(d=>{downloads=d});
+  const db=await use('db');
+  if(!db){store=localStore();setTimeout(readLink);return}
+  shared=true;
+  const col=db.collection('games');
+  store={set:(id,d)=>col.doc(id).set(d),update:(id,d)=>col.doc(id).update(d)};
+  const listen=()=>col.orderBy('createdAt','desc').limit(100).onSnapshot(s=>got(s.docs.map(d=>({...copy(d.data()),id:d.id}))),e=>{
+    toast('共有データとの接続が切れました。',['つなぎ直す',listen])});
+  listen();
+}
+async function save(fn){try{await fn();return true}catch(e){toast(e?.code=='quota_exceeded'?'保存できる件数の上限に達しました。':shared&&e?.code=='invalid_argument'?'保存できませんでした。閲覧のみの招待では記録できません。':'保存できませんでした。電波を確認して、もう一度押してください。');return false}}
+let tt;
+function toast(msg,act){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button id="tact">${esc(act[0])}</button>`:''}`;t.hidden=false;if(act)$('#tact').onclick=()=>{t.hidden=true;act[1]()};clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,act?8000:4000)}
+
+/* ---------- リンクで渡す ---------- */
+const WEB=!window.claude&&/^https?:$/.test(location.protocol);
+const pipe=async(b,T)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer());
+async function pack(g){const b=await pipe(new TextEncoder().encode(JSON.stringify(g)),new CompressionStream('deflate-raw'));let t='';for(const c of b)t+=String.fromCharCode(c);return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function unpack(t){const b=Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));return clean(JSON.parse(new TextDecoder().decode(await pipe(b,new DecompressionStream('deflate-raw')))))}
+const okId=v=>typeof v=='string'&&/^[a-z0-9]{1,40}$/.test(v);
+function clean(g){
+  if(!okId(g?.id)||!Array.isArray(g.players))throw 0;
+  const ps=g.players.filter(p=>okId(p?.id)).slice(0,40).map(p=>({id:p.id,name:String(p.name??'').slice(0,8),...(p.on===false?{on:false}:{})})),has=v=>ps.some(p=>p.id===v),q=g.rules||{},R={base:q.base=='fixed'?'fixed':'bid',win:{},lose:{}};
+  if(!ps.length)throw 0;
+  for(const k of ['zero','all','over'])R[k]=!!q[k];
+  for(const k of ['fixed','adjMax','cards'])R[k]=num(q[k])||RULE[k];
+  for(const m of ['win','lose'])for(const k in RULE[m])R[m][k]=num(q[m]?.[k]);
+  const rounds={};
+  for(const [id,r] of Object.entries(g.rounds||{}).slice(0,1000)){if(!okId(id)||!r)continue;const pts={};for(const p of ps)pts[p.id]=r.pts?.[p.id]==null?null:num(r.pts[p.id]);
+    rounds[id]={t:num(r.t),m:num(r.m),nap:has(r.nap)?r.nap:null,adj:(Array.isArray(r.adj)?r.adj:[]).filter(has),suit:SU.hasOwnProperty(r.suit)?r.suit:'s',bid:num(r.bid),got:num(r.got),win:!!r.win,manual:!!r.manual,pts,...(r.del?{del:true}:{})}}
+  return{id:g.id,title:String(g.title||'').slice(0,20),createdAt:num(g.createdAt),u:num(g.u),players:ps,rules:R,rounds};
+}
+async function readLink(){
+  const t=location.hash.match(/^#g=([\w-]+)$/)?.[1];if(!t)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  try{const n=await unpack(t),o=store.all().find(g=>g.id===n.id);let g=n;
+    if(o){g=n.u>=(o.u||0)?{...n}:{...o};const ids=new Set(g.players.map(p=>p.id));g.players=[...g.players,...[...o.players,...n.players].filter(p=>!ids.has(p.id)&&ids.add(p.id))];
+      g.rounds={...o.rounds};for(const k in n.rounds)if(!g.rounds[k]||n.rounds[k].m>=(g.rounds[k].m||0))g.rounds[k]=n.rounds[k]}
+    S.cur=g.id;S.view='score';S.d=null;await store.set(g.id,g);toast(o?'スコアを新しくしました。':'スコアを受け取りました。')
+  }catch{toast('このリンクは読み取れませんでした。もう一度送ってもらってください。')}
+}
+addEventListener('hashchange',()=>{if(store?.all)readLink()});
+
+/* ---------- 画面 ---------- */
+const CARDS='<svg viewBox="0 0 110 80" aria-hidden="true"><g stroke="#fff" stroke-width="3" fill="#8E1B2E"><rect x="34" y="10" width="44" height="62" rx="5" transform="rotate(-20 56 72)"/><rect x="34" y="10" width="44" height="62" rx="5" transform="rotate(-4 56 72)"/></g><g transform="rotate(13 56 72)"><rect x="34" y="10" width="44" height="62" rx="5" fill="#fff" stroke="#C9C4B8"/><text x="56" y="54" font-size="32" text-anchor="middle" fill="#1C1C1C">♠</text></g></svg>';
+const STACK='<svg viewBox="0 0 110 80" aria-hidden="true"><g stroke="#fff" stroke-width="2"><ellipse cx="55" cy="64" rx="36" ry="12" fill="#7D1526"/><ellipse cx="55" cy="55" rx="36" ry="12" fill="#B3122D"/><ellipse cx="55" cy="46" rx="36" ry="12" fill="#17212B"/><ellipse cx="55" cy="37" rx="36" ry="12" fill="#2B3B4A"/><ellipse cx="55" cy="28" rx="36" ry="12" fill="#7D1526"/><ellipse cx="55" cy="19" rx="36" ry="12" fill="#B3122D"/><ellipse cx="55" cy="19" rx="22" ry="6" fill="none" stroke-dasharray="5 4"/></g></svg>';
+const step=(k,v,l,cls='')=>`<div class="st ${cls}"><button id="${k}-m" data-a="step" data-k="${k}" data-v="-1" aria-label="${l}を減らす">−</button><b>${v}</b><button id="${k}-p" data-a="step" data-k="${k}" data-v="1" aria-label="${l}を増やす">+</button></div>`;
+const top=(t,sub,btn)=>`<div class="top"><div><h1>${t}</h1>${sub?`<div class="sub">${sub}</div>`:''}</div>${btn||''}</div>`;
+const V={
+score(){
+  const g=game();
+  if(!g)return top('ナポレオン',shared?'':'記録はこのスマホの中に残ります')+`<div class="paper" style="padding:22px 18px;text-align:center"><p style="margin:0 0 6px;font-size:20px;font-weight:900">まだ対局がありません</p><p style="margin:0">参加者と配点を決めて、最初の対局を始めましょう。</p></div><div style="text-align:center;margin-top:auto">${CARDS.replace('<svg','<svg width="260" style="max-width:70%"')}</div><button class="chip" data-a="new">対局を<br>始める</button>`;
+  const rs=roundsOf(g),R=ruleOf(g),cs=colsOf(g),tt=totals(g,rs),mx=Math.max(...cs.map(p=>tt[p.id]));
+  const lead=p=>rs.length&&tt[p.id]===mx?' class="r"':'';
+  return top(esc(g.title||'スコア表'),`${day(g.createdAt)}　${g.players.filter(p=>p.on!==false).length}人　${rs.length?`第${rs.length}回まで`:'これから開始'}${shared?'':''}`,'<button class="line" data-a="rules">ルール</button>')+
+  `<div class="paper sheet" tabindex="0" aria-label="スコア表"><table><thead><tr><th><br></th>${cs.map(p=>`<th scope="col"${lead(p)}>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${rs.map((r,i)=>`<tr><th scope="row"><button data-a="edit" data-id="${esc(r.id)}" aria-label="第${i+1}回を修正">${i+1} ${suit(r.suit)}${num(r.bid)} ${r.win?'成功':'失敗'}</button></th>${cs.map(p=>{const v=r.pts?.[p.id];return `<td>${v==null?'<span class="mute">休</span>':p.id===r.nap?`<span class="n">${fmt(v)}</span>`:(r.adj||[]).includes(p.id)?`<span class="f">${fmt(v)}</span>`:fmt(v)}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${cs.length+1}" style="height:90px;font-size:16px;white-space:normal">下のチップから、第1回の結果を入力してください</td></tr>`}</tbody><tfoot><tr><th scope="row">合計</th>${cs.map(p=>`<td${lead(p)}>${fmt(tt[p.id])}</td>`).join('')}</tr></tfoot></table></div>`+
+  (rs.length?`<div class="key"><span><i></i>ナポレオン</span><span class="a"><i></i>副官</span><span>左端をタップで修正</span></div><div class="dark" style="padding:8px 12px 4px"><h2 style="margin:0">点数の推移</h2><div id="chart"></div></div>`:'')+
+  `<div class="bar"><button class="prop" data-a="share"${rs.length?'':' disabled style="opacity:.45"'}>${CARDS}${WEB?'結果を送る':'画像で送る'}</button><button class="chip" data-a="add"><small>第${rs.length+1}回</small>結果入力</button><button class="prop" data-a="list">${STACK}対局一覧</button></div>`;
+},
+input(){
+  const g=game(),R=ruleOf(g),d=S.d,all=g.players.filter(p=>p.on!==false||d.pts?.[p.id]!=null),seat=all.filter(p=>!d.out.includes(p.id)),ids=seat.map(p=>p.id);
+  const ok=d.nap&&d.adj&&d.suit,r=ok&&{...d},p=ok?(d.manual?d.pts:calc(r,R,ids)):null,win=ok&&isWin(d,R);
+  const cd=(a,id,on,t)=>`<button class="c" id="${a}-${esc(id)}" data-a="${a}" data-id="${esc(id)}" aria-pressed="${!!on}">${t}</button>`;
+  const sum=p&&num(ids.reduce((s,i)=>s+num(p[i]),0));
+  return top(`第${d.no}回の結果`,'','<button class="line" data-a="home">やめる</button>')+
+  `<section><h2>ナポレオン</h2><div class="cards">${seat.map(x=>cd('nap',x.id,d.nap===x.id,esc(x.name))).join('')}</div></section>
+  <section><h2>副官${R.adjMax>1?`（${R.adjMax}人まで）`:''}</h2><div class="cards">${seat.filter(x=>x.id!==d.nap).map(x=>cd('adj',x.id,d.adj?.includes(x.id),esc(x.name))).join('')}${cd('adj','none',d.adj&&!d.adj.length,'なし')}</div></section>
+  <section><h2>切り札</h2><div class="cards s4">${Object.keys(SU).map(k=>`<button class="c${k=='h'||k=='d'?' r':''}" id="suit-${k}" data-a="suit" data-id="${k}" aria-pressed="${d.suit===k}" aria-label="${SU[k][1]}">${SU[k][0]}</button>`).join('')}</div></section>
+  <div class="two"><section><h2>宣言した枚数</h2>${step('bid',d.bid,'宣言','big')}</section><section><h2>取った絵札</h2>${step('got',d.got,'絵札','big')}</section></div>
+  <details${d.out.length||S.outOpen?' open':''} id="outs"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--lite);font-weight:700;font-size:15px">抜け番がいるとき ▾</summary><div class="cards">${all.map(x=>cd('out',x.id,d.out.includes(x.id),esc(x.name))).join('')}</div></details>
+  <div class="dark">${ok?`<div class="top"><b style="font-size:19px;color:#F2C35B">${win?'ナポレオン軍の勝ち':'連合軍の勝ち'}</b><span class="sub">宣言 ${SU[d.suit][0]}${d.bid}　獲得 ${d.got}</span></div>${d.manual?seat.map(x=>`<div class="row"><label for="m-${esc(x.id)}" style="flex:1">${esc(x.name)}</label><button class="sq" data-a="sign" data-id="${esc(x.id)}" aria-label="${esc(x.name)}の符号を反転">±</button><input class="in" style="width:110px;text-align:right" id="m-${esc(x.id)}" data-m="${esc(x.id)}" inputmode="decimal" value="${num(p[x.id])}"></div>`).join(''):`<div class="res">${seat.map(x=>`<div><span>${esc(x.name)}</span><b>${fmt(p[x.id])}</b></div>`).join('')}</div>`}<div class="top" style="margin-top:10px"><span class="sub" id="sum">全員の合計 ${fmt(sum)}</span><button class="line" data-a="manual">${d.manual?'自動計算に戻す':'点数を手で直す'}</button></div>`:'<span>ナポレオン、副官、切り札を選ぶと、ここに全員の点数が出ます。</span>'}</div>
+  <button class="chip" data-a="saveRound"${ok?'':' disabled'}><small>この結果を</small>${d.id?'更新':'記録'}</button>${d.id?'<button class="line" data-a="del">この回を消す</button>':''}`;
+},
+rules(){
+  const d=S.d,R=d.rules,n=d.players.filter(p=>p.on!==false).length;
+  const two=(k,l,auto)=>`<div class="rule"><b>${l}</b>${auto?'<div class="sub">全員の合計が0になるように自動で決まります</div>':`<div class="two"><div><span class="sub">成功</span>${step('win.'+k,fmt(R.win[k]),l+'の成功時')}</div><div><span class="sub">失敗</span>${step('lose.'+k,fmt(R.lose[k]),l+'の失敗時')}</div></div>`}</div>`;
+  const ck=(k,l)=>`<label class="ck" for="k-${k}">${l}<input type="checkbox" id="k-${k}" data-k="${k}"${R[k]?' checked':''}></label>`;
+  const seat=['n','a',...Array.from({length:Math.max(0,n-2)},(_,i)=>'c'+i)],ex=(got)=>calc({nap:'n',adj:['a'],bid:13,got},R,seat),w=ex(13),l=ex(12);
+  return top(d.isNew?'新しい対局':'ルールと参加者','',games.length||!d.isNew?'<button class="line" data-a="home">やめる</button>':'')+
+  `<section><h2><label for="title">対局の名前</label></h2><input class="in" id="title" data-f="title" maxlength="20" placeholder="スコア表" value="${esc(d.title)}"></section>
+  <section><h2>参加者（いま${n}人）</h2>${d.players.map((p,i)=>p.on===false?'':`<div class="row"><input class="in" id="p-${i}" data-p="${i}" maxlength="8" aria-label="参加者の名前" placeholder="名前" value="${esc(p.name)}"><button class="sq" data-a="rmP" data-id="${i}" aria-label="${esc(p.name||'この人')}を外す">×</button></div>`).join('')}<div class="row"><button class="line" style="flex:1" data-a="addP">参加者を追加</button></div></section>
+  <section><h2>配点</h2><div class="dark"><div class="rule"><b>基準の点</b><div class="cards s4" style="grid-template-columns:1fr 1fr;margin-top:8px"><button class="c" style="font-size:17px" id="base-bid" data-a="base" data-id="bid" aria-pressed="${R.base=='bid'}">宣言した枚数</button><button class="c" style="font-size:17px" id="base-fixed" data-a="base" data-id="fixed" aria-pressed="${R.base!='bid'}">決まった点</button></div>${R.base=='bid'?'':`<div style="max-width:200px;margin:10px auto 0">${step('fixed',R.fixed,'基準の点')}</div>`}<div class="sub" style="margin-top:8px">この点に、下の倍率を掛けます。</div></div>
+  ${ck('zero','全員の合計を0に揃える')}${two('nap','ナポレオン',R.zero)}${two('adj','副官')}${two('co','連合軍')}${R.zero?'':two('solo','ナポレオン（副官なし）')}</div>
+  <p class="sub" style="font-size:14px;margin:10px 2px 0">例：${n}人で13枚を宣言すると<br>成功…ナポレオン${fmt(w.n)}、副官${fmt(w.a)}${n>2?`、連合軍${fmt(w.c0)}`:''}<br>失敗…ナポレオン${fmt(l.n)}、副官${fmt(l.a)}${n>2?`、連合軍${fmt(l.c0)}`:''}</p></section>
+  <section><h2>追加ルール</h2><div class="dark">${ck('all','絵札を全部取ったら失敗<br><span class="sub">全部取ると宣言した場合を除く</span>')}${ck('over','宣言より多く取った分を基準の点に足す')}<div class="rule"><div class="top"><span>副官の最大人数</span><div style="width:150px">${step('adjMax',R.adjMax,'副官の人数')}</div></div></div><div class="rule"><div class="top"><span>絵札の総数</span><div style="width:150px">${step('cards',R.cards,'絵札の総数')}</div></div></div></div></section>`+
+  (d.isNew?'<button class="chip" data-a="saveRules"><small>この内容で</small>始める</button>':'<button class="chip" data-a="saveRules"><small>次の回から</small>適用</button><button class="line" data-a="saveAll">これまでの回も、この配点で計算し直す</button><p class="sub" style="margin:0">手で直した回は変わりません。</p>');
+},
+list(){
+  return top('対局一覧','','<button class="line" data-a="home">戻る</button>')+games.map(g=>{const rs=roundsOf(g),t=totals(g,rs),o=colsOf(g).sort((a,b)=>t[b.id]-t[a.id]);return `<button class="paper item" data-a="open" data-id="${esc(g.id)}"><b>${esc(g.title||'スコア表')}</b>　${day(g.createdAt)}<div>${rs.length}回　${o.map(p=>`${esc(p.name)} ${fmt(t[p.id])}`).join('、')}</div></button>`}).join('')+'<button class="chip" data-a="new" style="margin-top:auto">新しい<br>対局</button>';
+},
+share(){return top('結果を送る','','<button class="line" data-a="home">戻る</button>')+(shot?`<img class="shot" src="${shot.url}" alt="${esc(shot.alt)}">${downloads||WEB?'<button class="go" data-a="saveImg">画像を保存・送る</button>':'<p style="margin:0">画像を長押しして保存してください。</p>'}${WEB?'<button class="line" style="min-height:52px" data-a="link">スコアのリンクを送る</button><p class="sub" style="margin:0">リンクを開いた人のスマホに、いまのスコアがそのまま入ります。続きを入力したら、もう一度送ってください。リンクを持っている人は、名前と点数を見られます。</p>':''}`:'<p>画像を作っています…</p>')}
+};
+function render(){
+  const f=document.activeElement?.id,sh=$('.sheet'),pos=sh&&[sh.scrollLeft,sh.scrollTop],y=view.scrollTop,same=view.dataset.v===S.view;
+  view.innerHTML=V[S.view]();view.dataset.v=S.view;view.scrollTop=same?y:0;
+  const s2=$('.sheet');if(s2){s2.scrollTop=same&&pos?pos[1]:1e6;s2.scrollLeft=same&&pos?pos[0]:0}
+  if(f&&same)document.getElementById(f)?.focus({preventScroll:true});
+  drawChart();
+}
+const go=(v,d)=>{S.view=v;S.d=d||null;S.outOpen=false;render()};
+
+/* ---------- グラフ ---------- */
+function series(g){const rs=roundsOf(g),t=totals(g,rs),mx=Math.max(...Object.values(t));
+  const L=colsOf(g).map(p=>{let s=0;return{name:p.name,top:t[p.id]===mx,v:[0,...rs.map(r=>s=num(s+num(r.pts?.[p.id])))]}});
+  const a=L.flatMap(l=>l.v);return{L,n:rs.length,lo:Math.min(...a),hi:Math.max(...a)}}
+function place(L,Y,gap,H){const o=L.map(l=>({l,y:Y(l.v.at(-1))})).sort((a,b)=>a.y-b.y);o.forEach((q,i)=>{if(i)q.y=Math.max(q.y,o[i-1].y+gap)});let m=H;for(let i=o.length-1;i>=0;i--){o[i].y=Math.min(o[i].y,m);m=o[i].y-gap}return o}
+function drawChart(){
+  const el=$('#chart'),g=game();if(!el||!g)return;
+  const {L,n,lo,hi}=series(g),W=el.clientWidth,H=Math.max(innerHeight<720?74:110,L.length*14+8),lab=64,X=i=>4+i*(W-lab-8)/n,Y=v=>8+(hi-v)/((hi-lo)||1)*(H-18);
+  const ln=l=>`<polyline fill="none" stroke="${l.top?'#F2C35B':'#A9CBBB'}" stroke-width="${l.top?3.5:1.5}" stroke-linejoin="round" points="${l.v.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`;
+  el.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="累計点の推移" style="display:block"><line x1="4" x2="${W-lab-4}" y1="${Y(0)}" y2="${Y(0)}" stroke="#5E8F79" stroke-dasharray="3 4"/>${L.filter(l=>!l.top).map(ln).join('')}${L.filter(l=>l.top).map(ln).join('')}${place(L,Y,13,H-5).map(q=>`<text x="${W-lab+4}" y="${q.y+4}" font-size="13" font-weight="600" fill="${q.l.top?'#F2C35B':'#E4F1EA'}">${esc(q.l.name.slice(0,4))}</text>`).join('')}</svg>`;
+}
+let W0=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!==W0){W0=innerWidth;drawChart()}});ro.observe(document.body);
+
+/* ---------- 画像 ---------- */
+async function makeShot(){
+  const g=game(),rs=roundsOf(g),cs=colsOf(g),t=totals(g,rs),F="'Barlow Semi Condensed','Zen Kaku Gothic New','Hiragino Sans',sans-serif";
+  await Promise.race([Promise.all([700,900].map(w=>document.fonts.load(`${w} 30px 'Zen Kaku Gothic New'`,'結果'+cs.map(p=>p.name).join(''))).concat(document.fonts.load("700 30px 'Barlow Semi Condensed'"),document.fonts.load("40px 'Abril Fatface'"))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
+  const W=1080,rank=[...cs].sort((a,b)=>t[b.id]-t[a.id]),per=Math.min(5,rank.length),lines=Math.ceil(rank.length/per),rh=62,y1=230,ch=lines*190,y2=y1+ch+30,th=84+rs.length*rh+20,y3=y2+th+40,H=y3+430;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const box=(a,b,w,h,r,f,s,lw)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(f){x.fillStyle=f;x.fill()}if(s){x.strokeStyle=s;x.lineWidth=lw||2;x.stroke()}};
+  const tx=(s,a,b,sz,col,al='center',w=700,ff=F,mw)=>{x.font=`${w} ${sz}px ${ff}`;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(s,a,b,mw)};
+  x.fillStyle='#4A2412';x.fillRect(0,0,W,H);
+  const gr=x.createRadialGradient(W/2,H*.34,0,W/2,H*.34,Math.max(W,H)*.72);gr.addColorStop(0,'#1C7A56');gr.addColorStop(.58,'#0E4D37');gr.addColorStop(1,'#08301F');
+  x.fillStyle=gr;x.fillRect(24,24,W-48,H-48);x.strokeStyle='#D9A441';x.lineWidth=4;x.strokeRect(26,26,W-52,H-52);
+  tx(g.title||'ナポレオンの結果',64,104,56,'#fff','left',900,F,W-128);tx(`${day(g.createdAt)}　全${rs.length}回`,64,168,30,'#CFE6DA','left');
+  const gap=16,cw=(W-128-gap*(per-1))/per;
+  rank.forEach((p,i)=>{const a=64+(i%per)*(cw+gap),b=y1+Math.floor(i/per)*190,q=rank.findIndex(z=>t[z.id]===t[p.id])+1;box(a,b,cw,170,16,q==1?'#F2C35B':'#fff');tx(q+'位',a+cw/2,b+30,24,'#444');tx(p.name,a+cw/2,b+72,34,'#1C1C1C','center',900,F,cw-16);tx(fmt(t[p.id]),a+cw/2,b+128,52,q==1?'#8E1B2E':'#1C1C1C','center',400,"'Abril Fatface',"+F,cw-12)});
+  box(64,y2,W-128,th,16,'#fff');const c0=210,kw=(W-128-c0-16)/cs.length,cx=i=>64+c0+kw*(i+.5);
+  cs.forEach((p,i)=>tx(p.name,cx(i),y2+42,30,'#1C1C1C','center',700,F,kw-8));x.fillStyle='#B98A32';x.fillRect(80,y2+78,W-160,4);
+  rs.forEach((r,j)=>{const b=y2+84+rh*(j+.5);if(j){x.fillStyle='#DAD7CF';x.fillRect(80,b-rh/2,W-160,2)}
+    tx(String(j+1),84,b,28,'#444','left');tx(SU[r.suit]?.[0]||'',126,b,32,r.suit=='h'||r.suit=='d'?'#B3122D':'#1C1C1C','left');tx(num(r.bid)+(r.win?' 成功':' 失敗'),160,b,27,'#444','left',700,F,104);
+    cs.forEach((p,i)=>{const v=r.pts?.[p.id],bw=Math.min(kw-8,96);if(v==null)return tx('休',cx(i),b,24,'#6A6A6A');const nap=p.id===r.nap;if(nap)box(cx(i)-bw/2,b-23,bw,46,10,'#0E4D37');else if((r.adj||[]).includes(p.id))box(cx(i)-bw/2,b-23,bw,46,10,null,'#0E4D37',4);tx(fmt(v),cx(i),b,32,nap?'#fff':'#1C1C1C','center',700,F,bw-8)})});
+  box(64,y3,W-128,350,16,'#08301F','#D9A441',2);tx('点数の推移',92,y3+38,28,'#F0CF87','left');
+  const {L,n,lo,hi}=series(g),X=i=>96+i*(W-128-240)/n,Y=v=>y3+74+(hi-v)/((hi-lo)||1)*244;
+  x.setLineDash([8,10]);x.strokeStyle='#5E8F79';x.lineWidth=2;x.beginPath();x.moveTo(X(0),Y(0));x.lineTo(X(n),Y(0));x.stroke();x.setLineDash([]);x.lineJoin='round';
+  for(const l of [...L].sort((a,b)=>a.top-b.top)){x.beginPath();l.v.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));x.strokeStyle=l.top?'#F2C35B':'#A9CBBB';x.lineWidth=l.top?8:3.5;x.stroke()}
+  for(const q of place(L,Y,28,y3+330))tx(q.l.name,X(n)+18,q.y,26,q.l.top?'#F2C35B':'#E4F1EA','left',700,F,130);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  if(shot)URL.revokeObjectURL(shot.url);
+  const d=new Date(g.createdAt),z=n=>String(n).padStart(2,'0');
+  shot={blob,url:c.toDataURL('image/png'),alt:'結果 '+rank.map(p=>p.name+' '+fmt(t[p.id])).join('、'),file:`ナポレオン_${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.png`};
+}
+
+/* ---------- 操作 ---------- */
+const newDraft=()=>{const g=games[0];return{isNew:true,title:'',rules:ruleOf(g),players:g?g.players.filter(p=>p.on!==false).map(p=>({id:p.id,name:p.name})):Array.from({length:5},()=>({id:uid(),name:''}))}};
+const LIM={bid:[1,'c'],got:[0,'c'],fixed:[1,1000],adjMax:[1,4],cards:[4,60]};
+async function saveRules(all){
+  const d=S.d,ps=d.players.map(p=>({...p,name:p.name.trim()})),on=ps.filter(p=>p.on!==false);
+  if(on.length<3)return toast('参加者は3人以上にしてください。');
+  if(on.some(p=>!p.name))return toast('名前が空の参加者がいます。入力するか、×で外してください。');
+  if(new Set(on.map(p=>p.name)).size<on.length)return toast('同じ名前の参加者がいます。');
+  const body={title:d.title.trim(),players:ps,rules:d.rules,u:Date.now()};
+  if(d.isNew){const id=uid();if(await save(()=>store.set(id,{...body,rounds:{},createdAt:Date.now(),u:Date.now()}))){S.cur=id;go('score')}return}
+  const g=game();
+  if(all){body.rounds={};for(const r of roundsOf(g))if(!r.manual){const seat=Object.keys(r.pts).filter(k=>r.pts[k]!=null);body.rounds[r.id]={m:Date.now(),pts:calc(r,d.rules,seat),win:isWin(r,d.rules)}}}
+  if(await save(()=>store.update(g.id,body))){go('score');toast(all?'これまでの回も計算し直しました。':'次の回から、このルールで計算します。')}
+}
+const A={
+  home:()=>go('score'),list:()=>go('list'),new:()=>go('rules',newDraft()),
+  rules(){const g=game();go('rules',{title:g.title||'',rules:ruleOf(g),players:copy(g.players)})},
+  open(id){S.cur=id;go('score')},
+  add(){const n=roundsOf(game()).length+1;go('input',{no:n,nap:null,adj:null,suit:null,bid:13,got:13,out:[],pts:{}})},
+  edit(id){const g=game(),rs=roundsOf(g),i=rs.findIndex(r=>r.id===id),r=copy(rs[i]);go('input',{...r,no:i+1,adj:r.adj||[],out:colsOf(g).filter(p=>r.pts?.[p.id]==null).map(p=>p.id)})},
+  nap(id){const d=S.d;d.nap=id;d.adj=d.adj?.includes(id)?null:d.adj;d.manual=false;render()},
+  adj(id){const d=S.d,m=ruleOf(game()).adjMax;d.adj=id=='none'?[]:d.adj?.includes(id)?(d.adj.length>1?d.adj.filter(a=>a!==id):null):[...(d.adj||[]),id].slice(-m);d.manual=false;render()},
+  suit(id){S.d.suit=id;render()},
+  out(id){const d=S.d,g=game();S.outOpen=true;if(d.out.includes(id))d.out=d.out.filter(o=>o!==id);else{if(g.players.filter(p=>p.on!==false&&!d.out.includes(p.id)).length<=3)return toast('3人は残してください。');d.out.push(id);if(d.nap===id)d.nap=null;if(d.adj?.includes(id))d.adj=null}d.manual=false;render()},
+  step(_,b){const k=b.dataset.k,v=+b.dataset.v,d=S.d;
+    if(S.view=='input'){const c=ruleOf(game()).cards;d[k]=Math.max(LIM[k][0],Math.min(c,d[k]+v));if(k=='bid'&&!d.gotSet)d.got=d.bid;if(k=='got')d.gotSet=true;d.manual=false}
+    else if(k.includes('.')){const [m,f]=k.split('.');d.rules[m][f]=Math.max(-20,Math.min(20,num(d.rules[m][f]+v*.5)))}
+    else d.rules[k]=Math.max(LIM[k][0],Math.min(LIM[k][1],d.rules[k]+v));
+    render()},
+  base(id){S.d.rules.base=id;render()},
+  manual(){const d=S.d,g=game();if(!d.manual)d.pts=calc(d,ruleOf(g),seatNow());d.manual=!d.manual;render()},
+  sign(id){S.d.pts[id]=-num(S.d.pts[id]);render()},
+  addP(){if(S.d.players.filter(p=>p.on!==false).length>=12)return toast('参加者は12人までです。');S.d.players.push({id:uid(),name:''});render();$('#p-'+(S.d.players.length-1))?.focus()},
+  rmP(i){const d=S.d,p=d.players[i],g=game();if(!d.isNew&&roundsOf(g).some(r=>r.pts?.[p.id]!=null))p.on=false;else d.players.splice(i,1);render()},
+  saveRules:()=>saveRules(false),saveAll:()=>saveRules(true),
+  async saveRound(){const d=S.d,g=game(),R=ruleOf(g),seat=seatNow(),src=d.manual?d.pts:calc(d,R,seat),pts={};
+    for(const p of g.players)pts[p.id]=seat.includes(p.id)?num(src[p.id]):null;
+    const id=d.id||uid(),r={t:d.t||Date.now(),nap:d.nap,adj:d.adj,suit:d.suit,bid:d.bid,got:d.got,win:isWin(d,R),manual:!!d.manual,pts,m:Date.now()};
+    if(await save(()=>store.update(g.id,{rounds:{[id]:r}})))go('score')},
+  async del(){const g=game(),id=S.d.id;if(await save(()=>store.update(g.id,{rounds:{[id]:{del:true,m:Date.now()}}}))){go('score');toast('この回を消しました。',['元に戻す',()=>save(()=>store.update(g.id,{rounds:{[id]:{del:false,m:Date.now()}}}))])}},
+  async share(){shot=null;go('share');try{await makeShot()}catch(e){go('score');return toast('画像を作れませんでした。')}if(S.view=='share')render()},
+  async link(){
+    const u=location.origin+location.pathname+'?openExternalBrowser=1#g='+await pack(game()),g=game();
+    if(navigator.share)try{await navigator.share({title:g.title||'ナポレオンのスコア',url:u});return}catch(e){if(e?.name=='AbortError')return}
+    try{await navigator.clipboard.writeText(u);toast('リンクをコピーしました。LINEなどに貼って送ってください。')}catch{toast('リンクを作れませんでした。')}},
+  async saveImg(){
+    if(WEB){const f=new File([shot.blob],shot.file,{type:'image/png'});
+      if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e?.name=='AbortError')return}
+      const a=document.createElement('a');a.href=URL.createObjectURL(shot.blob);a.download=shot.file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);return toast('画像を保存しました。保存されないときは、画像を長押ししてください。')}
+    try{await downloads.save({filename:shot.file,data:shot.blob});toast('画像を書き出しました。')}catch(e){if(e?.code!='declined'){if(e?.code!='rate_limited'){downloads=null;render()}toast('保存できませんでした。画像を長押しして保存してください。')}}}
+};
+function seatNow(){const d=S.d;return game().players.filter(p=>(p.on!==false||d.pts?.[p.id]!=null)&&!d.out.includes(p.id)).map(p=>p.id)}
+let busy=false;
+view.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||busy)return;busy=true;try{await A[b.dataset.a](b.dataset.id,b)}finally{busy=false}});
+view.addEventListener('input',e=>{const t=e.target,d=S.d;if(!d)return;
+  if(t.dataset.f)d[t.dataset.f]=t.value;else if(t.dataset.p)d.players[t.dataset.p].name=t.value;
+  else if(t.dataset.m){d.pts[t.dataset.m]=num(t.value.replace(/[−ー－]/g,'-'));$('#sum').textContent='全員の合計 '+fmt(seatNow().reduce((s,i)=>s+num(d.pts[i]),0))}});
+view.addEventListener('change',e=>{const k=e.target.dataset.k;if(k&&e.target.type=='checkbox'){S.d.rules[k]=e.target.checked;render()}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({view:S.view=='share'?'score':S.view,cur:S.cur,d:S.d}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body></html>
